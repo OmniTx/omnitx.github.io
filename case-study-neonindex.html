@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>Case Study: NeonIndex, a File Manager Rebuilt for Shared Hosting - Imran Ahmed</title>
+    <meta name="description"
+        content="NeonIndex is a single-file PHP file manager rebuilt from scratch and running in production: uploads, previews, README rendering, PDF preview, and safe zip downloads on ordinary shared hosting.">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="canonical" href="https://imran.mvp.bd/case-study-neonindex.html">
+
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://imran.mvp.bd/case-study-neonindex.html">
+    <meta property="og:title" content="Case Study: NeonIndex, a File Manager Rebuilt for Shared Hosting">
+    <meta property="og:description"
+        content="Single-file PHP, no database, no build step. Rebuilt from scratch, migrated live without breaking existing upload URLs.">
+    <meta property="og:image" content="https://imran.mvp.bd/assets/w_logo-2.png">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Case Study: NeonIndex, a File Manager Rebuilt for Shared Hosting">
+    <meta name="twitter:description"
+        content="Single-file PHP, no database, no build step. Rebuilt from scratch, migrated live without breaking existing upload URLs.">
+    <meta name="twitter:image" content="https://imran.mvp.bd/assets/w_logo-2.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;700;800&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20261228-4">
+    <script data-goatcounter="https://omnitx.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#case-study">Skip to content</a>
+
+    <div class="page">
+
+        <!-- HEADER -->
+        <header class="header">
+            <a href="index.html" class="brand">IMRAN<span>.</span>AHMED</a>
+            <nav>
+                <a href="index.html#skills">Skills</a>
+                <a href="index.html#projects">Projects</a>
+                <a href="index.html#experience">Experience</a>
+                <a href="index.html#github">GitHub</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="/Imran%20Ahmed%20-%20Resume.pdf" download class="cv-btn">CV ↓</a>
+                <button class="theme-btn" id="theme-toggle" aria-label="Toggle theme">
+                    <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" style="display:none">
+                        <circle cx="12" cy="12" r="4" />
+                        <path
+                            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                    </svg>
+                    <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- CASE STUDY -->
+        <main id="case-study">
+            <section class="case-hero">
+                <div class="hero-tag reveal" style="--delay: 40ms;">
+                    <span class="pulse-dot"></span>
+                    <span>Case Study · NeonIndex</span>
+                </div>
+                <h1 class="case-title reveal" style="--delay: 110ms;">A file manager rebuilt for <span
+                        class="accent">plain shared hosting.</span></h1>
+                <p class="case-lede reveal" style="--delay: 180ms;">My old file manager was eating the hosting
+                    quota and showing its age. I rebuilt it from scratch as one PHP file, tested it, then migrated
+                    the live site without breaking a single existing upload link.</p>
+                <div class="proof-strip reveal" style="--delay: 240ms;">
+                    <div class="proof-item"><span class="proof-num">1 FILE</span><span class="proof-label">Single
+                            PHP file, no database</span></div>
+                    <div class="proof-item"><span class="proof-num">v3.0.0</span><span class="proof-label">Live in
+                            production</span></div>
+                    <div class="proof-item"><span class="proof-num">0</span><span class="proof-label">Broken upload
+                            URLs after migration</span></div>
+                </div>
+            </section>
+
+            <section class="section case-section">
+                <div class="section-header reveal">
+                    <h2 class="section-title">The problem.</h2>
+                    <span class="section-tag">01 · Problem</span>
+                </div>
+                <div class="case-prose reveal">
+                    <p>A download site on ordinary shared hosting kept blowing its disk quota. The backups were not
+                        the cause. Digging in, the real culprit was my own folder-download feature: when a visitor
+                        disconnected mid-download, the temporary zip file was orphaned on the server, and those
+                        leftovers quietly piled up.</p>
+                    <p>The old app also needed a rebuild. Patching it further meant keeping its limits. I wanted one
+                        file I could drop on any shared hosting, with no build step and no database to maintain.</p>
+                </div>
+            </section>
+
+            <section class="section case-section">
+                <div class="section-header reveal">
+                    <h2 class="section-title">What I built.</h2>
+                    <span class="section-tag">02 · Build</span>
+                </div>
+                <div class="case-prose reveal">
+                    <p>NeonIndex 3.0.0, rebuilt from scratch:</p>
+                    <ul class="case-list">
+                        <li>Single-file PHP. Upload it, open it, done. No Composer, no database, no build step.</li>
+                        <li>Uploads, file previews, README rendering, and a built-in PDF viewer.</li>
+                        <li>Safe folder zip downloads with cleanup, so interrupted downloads cannot orphan temp
+                            files again. A scheduled sweep removes anything stale as a second line of defense.</li>
+                        <li>Same idea as the original, modern look: clean SaaS-style interface, dark and light.</li>
+                        <li>Open source on GitHub.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section case-section">
+                <div class="section-header reveal">
+                    <h2 class="section-title">Proof, not promises.</h2>
+                    <span class="section-tag">03 · Proof</span>
+                </div>
+                <div class="case-prose reveal">
+                    <ul class="case-list">
+                        <li>Smoke tests passed during the rebuild before anything went near production.</li>
+                        <li>Tested first on a separate copy pointed at the real uploads, then migrated live.</li>
+                        <li>Migration preserved existing uploads and direct /uploads/ URLs, so old links kept
+                            working.</li>
+                        <li>The old version was backed up outside the web root first, ready to roll back.</li>
+                        <li>It runs in production today at files.ajkerproducts.com.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section case-section">
+                <div class="section-header reveal">
+                    <h2 class="section-title">The result.</h2>
+                    <span class="section-tag">04 · Result</span>
+                </div>
+                <div class="case-prose reveal">
+                    <p>The quota problem is root-caused and fixed, the file manager is one file I fully understand,
+                        and the live site never went down for the switch. When a tool is mine, I can rebuild it
+                        instead of begging a vendor.</p>
+                </div>
+            </section>
+
+            <section class="section case-section">
+                <div class="section-header reveal">
+                    <h2 class="section-title">What this means for your site.</h2>
+                    <span class="section-tag">05 · Your site</span>
+                </div>
+                <div class="case-prose reveal">
+                    <p>If your hosting quota keeps filling and nobody can say why, or your file sharing runs on
+                        something heavy and fragile, I find the root cause first, then rebuild only what needs
+                        rebuilding. Your existing links keep working.</p>
+                </div>
+
+                <div class="scope-card case-cta reveal" style="--delay: 120ms;">
+                    <div>
+                        <div class="scope-kicker">Start on WhatsApp</div>
+                        <h3 class="scope-title">Hosting quota filling up for no clear reason?</h3>
+                        <p class="scope-desc">Tell me what your hosting panel shows. I will reply with what I would
+                            check first.</p>
+                    </div>
+                    <div class="scope-btns case-cta-btns">
+                        <a class="btn btn-accent" target="_blank" rel="noopener"
+                            href="https://wa.me/8801840538790?text=Hi%20Imran%2C%20my%20hosting%20quota%20keeps%20filling%20up%20and%20I%20need%20it%20checked.">Open
+                            WhatsApp ↗</a>
+                        <a class="btn btn-outline" href="index.html#contact">All contact options</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer reveal">
+            <span class="footer-text">© <span id="yr">2026</span> Imran Ahmed · Dhaka, Bangladesh</span>
+            <div class="footer-domains">
+                <a href="https://imrandev.nav.bd" target="_blank" rel="noopener">imrandev.nav.bd</a>
+                <a href="https://imranah.pro.bd" target="_blank" rel="noopener">imranah.pro.bd</a>
+                <a href="https://thisimran.asf.run" target="_blank" rel="noopener">thisimran.asf.run</a>
+                <a href="https://xn--b5b0eraib6f0c.xn--45bl4db.xn--54b7fta0cc" target="_blank"
+                    rel="noopener">ইমরানের.পাতা.বাংলা</a>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="script.js?v=20261228-2" defer></script>
+</body>
+
+</html>

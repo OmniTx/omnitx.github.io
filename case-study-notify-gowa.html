@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>Case Study: Notify with GoWA, WhatsApp Order Alerts Without the SaaS Fee - Imran Ahmed</title>
+    <meta name="description"
+        content="WooCommerce order notifications over WhatsApp through a self-hosted GoWA gateway instead of paid notification services. Plugin listed on WordPress.org with customizable templates and order-status notifications.">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="canonical" href="https://imran.mvp.bd/case-study-notify-gowa.html">
+
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://imran.mvp.bd/case-study-notify-gowa.html">
+    <meta property="og:title" content="Case Study: Notify with GoWA, WhatsApp Order Alerts Without the SaaS Fee">
+    <meta property="og:description"
+        content="WooCommerce order alerts over WhatsApp through a self-hosted gateway. No per-message platform fee, with templates for order updates and admin alerts.">
+    <meta property="og:image" content="https://imran.mvp.bd/assets/w_logo-2.png">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Case Study: Notify with GoWA, WhatsApp Order Alerts Without the SaaS Fee">
+    <meta name="twitter:description"
+        content="WooCommerce order alerts over WhatsApp through a self-hosted gateway. No per-message platform fee, with templates for order updates and admin alerts.">
+    <meta name="twitter:image" content="https://imran.mvp.bd/assets/w_logo-2.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;700;800&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20261228-4">
+    <script data-goatcounter="https://omnitx.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#case-study">Skip to content</a>
+
+    <div class="page">
+
+        <!-- HEADER -->
+        <header class="header">
+            <a href="index.html" class="brand">IMRAN<span>.</span>AHMED</a>
+            <nav>
+                <a href="index.html#skills">Skills</a>
+                <a href="index.html#projects">Projects</a>
+                <a href="index.html#experience">Experience</a>
+                <a href="index.html#github">GitHub</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="/Imran%20Ahmed%20-%20Resume.pdf" download class="cv-btn">CV ↓</a>
+                <button class="theme-btn" id="theme-toggle" aria-label="Toggle theme">
+                    <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" style="display:none">
+                        <circle cx="12" cy="12" r="4" />
+                        <path
+                            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                    </svg>
+                    <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- CASE STUDY -->
+        <main id="case-study">
+            <section class="case-hero">
+                <div class="hero-tag reveal" style="--delay: 40ms;">
+                    <span class="pulse-dot"></span>
+                    <span>Case Study · Notify with GoWA</span>
+                </div>
+                <h1 class="case-title reveal" style="--delay: 110ms;">WhatsApp order alerts without the <span
+                        class="accent">SaaS fee.</span></h1>
+                <p class="case-lede reveal" style="--delay: 180ms;">WooCommerce stores in Bangladesh live on
+                    WhatsApp, but notification services charge per message forever. I built a plugin that sends
+                    order alerts through a self-hosted gateway instead, and I run that gateway myself.</p>
+                <div class="proof-strip reveal" style="--delay: 240ms;">
+                    <div class="proof-item"><span class="proof-num">SELF-HOSTED</span><span
+                            class="proof-label">Gateway in Docker, own server</span></div>
+                    <div class="proof-item"><span class="proof-num">2 LIVE STORES</span><span
+                            class="proof-label">Herbs World and Ajker Products</span></div>
+                    <div class="proof-item"><span class="proof-num">WP.ORG</span><span class="proof-label">Plugin
+                            listed in the directory</span></div>
+                </div>
+            </section>
+
+            <section class="section case-section">
+                <div class="section-header reveal">
+                    <h2 class="section-title">The problem.</h2>
+                    <span class="section-tag">01 · Problem</span>
+                </div>
+                <div class="case-prose reveal">
+                    <p>Customers expect order updates on WhatsApp, and shop owners want new-order alerts on their
+                        phones, not buried in wp-admin. The usual answer is a paid notification service: per-message
+                        pricing, another account, another dependency, and customer phone numbers flowing through a
+                        third party.</p>
+                    <p>For a small store that fee never stops, and it grows with every order.</p>
+                </div>
+            </section>
+
+            <section class="section case-section">
+                <div class="section-header reveal">
+                    <h2 class="section-title">What I built.</h2>
+                    <span class="section-tag">02 · Build</span>
+                </div>
+                <div class="case-prose reveal">
+                    <p>Notify with GoWA, a WordPress and WooCommerce plugin:</p>
+                    <ul class="case-list">
+                        <li>Sends WooCommerce order alerts and customer messages over WhatsApp.</li>
+                        <li>Routes through GoWA, an open-source WhatsApp gateway I self-host in Docker on my own
+                            server, instead of a paid notification platform.</li>
+                        <li>Listed in the official WordPress plugin directory and open source on GitHub.</li>
+                        <li>Customizable message templates with dynamic placeholders for customer, order, items, total,
+                            address, and payment method.</li>
+                        <li>Direct client messaging from the WooCommerce order page, with quick templates for order
+                            updates, shipping details, and payment reminders.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section case-section">
+                <div class="section-header reveal">
+                    <h2 class="section-title">Proof, not promises.</h2>
+                    <span class="section-tag">03 · Proof</span>
+                </div>
+                <div class="case-prose reveal">
+                    <ul class="case-list">
+                        <li>Running live on two WooCommerce stores I maintain, Herbs World and Ajker Products, for order
+                            notifications.</li>
+                        <li>Customer notifications on order placement, completion, and cancellation, plus new-order and
+                            low-stock alerts for the store admin.</li>
+                        <li>Two-tier deduplication prevents duplicate order notifications, with triggers covering
+                            COD, block checkout, and HPOS order storage.</li>
+                        <li>Built-in connection testing, test-message dispatch, and WooCommerce logs, so problems
+                            are visible instead of silent.</li>
+                        <li>The plugin passed WordPress.org review and is listed in the official directory.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section case-section">
+                <div class="section-header reveal">
+                    <h2 class="section-title">The result.</h2>
+                    <span class="section-tag">04 · Result</span>
+                </div>
+                <div class="case-prose reveal">
+                    <p>Order alerts land on WhatsApp, the gateway costs nothing per message, and the whole setup is
+                        mine to inspect, back up, and fix. Templates and settings export as JSON, and there is no surprise bill.</p>
+                </div>
+            </section>
+
+            <section class="section case-section">
+                <div class="section-header reveal">
+                    <h2 class="section-title">What this means for your store.</h2>
+                    <span class="section-tag">05 · Your store</span>
+                </div>
+                <div class="case-prose reveal">
+                    <p>If you pay per WhatsApp message or miss orders because alerts sit in wp-admin, this is the
+                        alternative: your own gateway, your own number, templates in your words, and a test
+                        message before it ever touches a real customer.</p>
+                </div>
+
+                <div class="scope-card case-cta reveal" style="--delay: 120ms;">
+                    <div>
+                        <div class="scope-kicker">Start on WhatsApp</div>
+                        <h3 class="scope-title">Paying per WhatsApp order alert?</h3>
+                        <p class="scope-desc">Tell me how your store sends order messages today. I will reply with
+                            what a self-hosted setup would look like for you.</p>
+                    </div>
+                    <div class="scope-btns case-cta-btns">
+                        <a class="btn btn-accent" target="_blank" rel="noopener"
+                            href="https://wa.me/8801840538790?text=Hi%20Imran%2C%20I%20want%20WhatsApp%20order%20alerts%20for%20my%20WooCommerce%20store.">Open
+                            WhatsApp ↗</a>
+                        <a class="btn btn-outline" href="index.html#contact">All contact options</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer reveal">
+            <span class="footer-text">© <span id="yr">2026</span> Imran Ahmed · Dhaka, Bangladesh</span>
+            <div class="footer-domains">
+                <a href="https://imrandev.nav.bd" target="_blank" rel="noopener">imrandev.nav.bd</a>
+                <a href="https://imranah.pro.bd" target="_blank" rel="noopener">imranah.pro.bd</a>
+                <a href="https://thisimran.asf.run" target="_blank" rel="noopener">thisimran.asf.run</a>
+                <a href="https://xn--b5b0eraib6f0c.xn--45bl4db.xn--54b7fta0cc" target="_blank"
+                    rel="noopener">ইমরানের.পাতা.বাংলা</a>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="script.js?v=20261228-2" defer></script>
+</body>
+
+</html>
