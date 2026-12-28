@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#0a0a0a">
     <title>Case Study: Notify with GoWA, WhatsApp Order Alerts Without the SaaS Fee - Imran Ahmed</title>
     <meta name="description"
-        content="WooCommerce order notifications over WhatsApp through a self-hosted GoWA gateway instead of paid notification services. Plugin listed on WordPress.org, gateway maintained in Docker.">
+        content="WooCommerce order notifications over WhatsApp through a self-hosted GoWA gateway instead of paid notification services. Plugin listed on WordPress.org with customizable templates and order-status notifications.">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="canonical" href="https://imran.mvp.bd/case-study-notify-gowa.html">
 
@@ -16,7 +16,7 @@
     <meta property="og:url" content="https://imran.mvp.bd/case-study-notify-gowa.html">
     <meta property="og:title" content="Case Study: Notify with GoWA, WhatsApp Order Alerts Without the SaaS Fee">
     <meta property="og:description"
-        content="WooCommerce order alerts over WhatsApp through a self-hosted gateway. No per-message platform fee, session preserved through maintenance.">
+        content="WooCommerce order alerts over WhatsApp through a self-hosted gateway. No per-message platform fee, with templates for order updates and admin alerts.">
     <meta property="og:image" content="https://imran.mvp.bd/assets/w_logo-2.png">
     <meta property="og:locale" content="en_US">
 
@@ -24,7 +24,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Case Study: Notify with GoWA, WhatsApp Order Alerts Without the SaaS Fee">
     <meta name="twitter:description"
-        content="WooCommerce order alerts over WhatsApp through a self-hosted gateway. No per-message platform fee, session preserved through maintenance.">
+        content="WooCommerce order alerts over WhatsApp through a self-hosted gateway. No per-message platform fee, with templates for order updates and admin alerts.">
     <meta name="twitter:image" content="https://imran.mvp.bd/assets/w_logo-2.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,8 +84,8 @@
                 <div class="proof-strip reveal" style="--delay: 240ms;">
                     <div class="proof-item"><span class="proof-num">SELF-HOSTED</span><span
                             class="proof-label">Gateway in Docker, own server</span></div>
-                    <div class="proof-item"><span class="proof-num">871 → 134 MB</span><span
-                            class="proof-label">Cache cleanup, session kept</span></div>
+                    <div class="proof-item"><span class="proof-num">0</span><span
+                            class="proof-label">Per-message platform fee</span></div>
                     <div class="proof-item"><span class="proof-num">WP.ORG</span><span class="proof-label">Plugin
                             listed in the directory</span></div>
                 </div>
@@ -117,9 +117,10 @@
                         <li>Routes through GoWA, an open-source WhatsApp gateway I self-host in Docker on my own
                             server, instead of a paid notification platform.</li>
                         <li>Listed in the official WordPress plugin directory and open source on GitHub.</li>
-                        <li>Maintenance built in: a weekly strict-allowlist cleanup keeps only the session databases
-                            and interface files, deletes stale cached media, and logs the last run plus run history
-                            so I can see exactly what was cleaned.</li>
+                        <li>Customizable message templates with dynamic placeholders for customer, order, items, total,
+                            address, and payment method.</li>
+                        <li>Direct client messaging from the WooCommerce order page, with quick templates for order
+                            updates, shipping details, and payment reminders.</li>
                     </ul>
                 </div>
             </section>
@@ -131,12 +132,12 @@
                 </div>
                 <div class="case-prose reveal">
                     <ul class="case-list">
-                        <li>The gateway runs in production and the WhatsApp session survived maintenance without
-                            re-pairing.</li>
-                        <li>One cleanup cut cached media from 871 MB to 134 MB, deleting 4,543 stale media files
-                            while preserving the session databases.</li>
-                        <li>The weekly cleanup cron now does this on schedule, allowlist only, with logs outside the
-                            volume.</li>
+                        <li>Customer notifications on order placement, completion, and cancellation, plus new-order and
+                            low-stock alerts for the store admin.</li>
+                        <li>Two-tier deduplication prevents duplicate order notifications, with triggers covering
+                            COD, block checkout, and HPOS order storage.</li>
+                        <li>Built-in connection testing, test-message dispatch, and WooCommerce logs, so problems
+                            are visible instead of silent.</li>
                         <li>The plugin passed WordPress.org review and is listed in the official directory.</li>
                     </ul>
                 </div>
@@ -149,7 +150,7 @@
                 </div>
                 <div class="case-prose reveal">
                     <p>Order alerts land on WhatsApp, the gateway costs nothing per message, and the whole setup is
-                        mine to inspect, back up, and fix. Small server, boring maintenance, no surprise bill.</p>
+                        mine to inspect, back up, and fix. Templates and settings export as JSON, and there is no surprise bill.</p>
                 </div>
             </section>
 
@@ -160,8 +161,8 @@
                 </div>
                 <div class="case-prose reveal">
                     <p>If you pay per WhatsApp message or miss orders because alerts sit in wp-admin, this is the
-                        alternative: your own gateway, your own number, set up and maintained properly, with
-                        cleanup and logs so it does not rot.</p>
+                        alternative: your own gateway, your own number, templates in your words, and a test
+                        message before it ever touches a real customer.</p>
                 </div>
 
                 <div class="scope-card case-cta reveal" style="--delay: 120ms;">
