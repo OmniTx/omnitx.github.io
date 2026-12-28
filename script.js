@@ -95,7 +95,7 @@ async function loadGitHub() {
     } catch (e) {
         ids.forEach(id => {
             const el = document.getElementById(id);
-            if (el && el.textContent.trim() === '…') el.textContent = '0';
+            if (el) el.textContent = '–';
         });
     }
 }
