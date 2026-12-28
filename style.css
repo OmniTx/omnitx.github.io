@@ -1514,3 +1514,41 @@ a.contact-value:hover {
         gap: 10px 14px;
     }
 }
+
+/* ===== MARQUEE + HEADER ALIGNMENT ===== */
+.marquee-wrap {
+    width: calc(100% - 64px);
+    max-width: 1136px;
+    padding: 12px 0;
+    border: 1px solid var(--border);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 56px, black calc(100% - 56px), transparent);
+    mask-image: linear-gradient(to right, transparent, black 56px, black calc(100% - 56px), transparent);
+}
+
+@media (max-width: 768px) {
+    .marquee-wrap {
+        width: calc(100% - 40px);
+    }
+}
+
+@media (min-width: 1440px) {
+    .marquee-wrap { max-width: 1216px; }
+}
+
+@media (min-width: 1800px) {
+    .marquee-wrap { max-width: 1336px; }
+}
+
+@media (min-width: 2400px) {
+    .marquee-wrap { max-width: 1456px; }
+}
+
+@media (min-width: 3200px) {
+    .marquee-wrap { max-width: 1616px; }
+}
+
+/* Sticky header background bleeds full width, content stays in column */
+.header {
+    box-shadow: 0 0 0 100vmax var(--bg);
+    clip-path: inset(0 -100vmax);
+}
