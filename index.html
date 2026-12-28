@@ -4,11 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0a">
     <title>Imran Ahmed - IT Manager &amp; Developer</title>
     <meta name="description"
-        content="Imran Ahmed - IT Manager, Full-Stack Developer, and Infrastructure Engineer based in Dhaka, Bangladesh. Available for freelance and full-time roles.">
-    <link rel="icon" type="image/svg+xml"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23cdff32'/%3E%3Cstop offset='100%25' stop-color='%23a3e600'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M50 5 L63 38 L98 38 L70 60 L80 95 L50 75 L20 95 L30 60 L2 38 L37 38 Z' fill='url(%23g)'/%3E%3C/svg%3E">
+        content="Imran Ahmed builds and runs the systems businesses depend on: e-commerce, cloud infrastructure, network security, and automation. IT Manager and developer based in Dhaka, Bangladesh.">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="canonical" href="https://imran.mvp.bd/">
 
@@ -17,7 +16,7 @@
     <meta property="og:url" content="https://imran.mvp.bd/">
     <meta property="og:title" content="Imran Ahmed - IT Manager &amp; Developer">
     <meta property="og:description"
-        content="IT Manager, Full-Stack Developer, and Infrastructure Engineer based in Dhaka, Bangladesh. Available for freelance and full-time roles.">
+        content="I build and run the systems businesses depend on. E-commerce, infrastructure, security, and automation from Dhaka, Bangladesh.">
     <meta property="og:image" content="https://imran.mvp.bd/assets/w_logo-2.png">
     <meta property="og:locale" content="en_US">
 
@@ -25,7 +24,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Imran Ahmed - IT Manager &amp; Developer">
     <meta name="twitter:description"
-        content="IT Manager, Full-Stack Developer, and Infrastructure Engineer based in Dhaka, Bangladesh.">
+        content="I build and run the systems businesses depend on. E-commerce, infrastructure, security, and automation from Dhaka, Bangladesh.">
     <meta name="twitter:image" content="https://imran.mvp.bd/assets/w_logo-2.png">
 
     <!-- Structured data -->
@@ -56,7 +55,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=block"
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;700;800&family=DM+Mono:wght@400;500&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script data-goatcounter="https://omnitx.goatcounter.com/count"
@@ -64,9 +63,8 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#skills">Skip to content</a>
 
-    <div class="cursor-dot" id="cursorDot"></div>
-    <div class="cursor-ring" id="cursorRing"></div>
 
     <div class="page">
 
@@ -77,7 +75,7 @@
                 <a href="#skills">Skills</a>
                 <a href="#projects">Projects</a>
                 <a href="#experience">Experience</a>
-                <a href="#github">Open Source</a>
+                <a href="#github">GitHub</a>
                 <a href="#contact">Contact</a>
             </nav>
             <div class="nav-actions">
@@ -105,18 +103,84 @@
         <section class="hero">
             <div class="hero-tag reveal" style="--delay: 40ms;">
                 <span class="pulse-dot"></span>
-                <span>IT Manager · Developer · Infrastructure · Dhaka, BD</span>
+                <span>IT Manager · Developer · Dhaka, BD</span>
             </div>
-            <h1 class="hero-title reveal" style="--delay: 110ms;">
-                <span class="solid">IMRAN</span>
-                <span class="outline">AHMED</span>
-            </h1>
+            <h1 class="hero-title reveal" id="hero-headline" style="--delay: 110ms;" aria-label="I build and run the systems businesses depend on."><span class="line"><span class="line-inner" style="--i:0">I build and <span class="accent">run</span></span></span><span class="line"><span class="line-inner" style="--i:1">the systems businesses</span></span><span class="line"><span class="line-inner" style="--i:2"><span class="accent">depend on</span>.</span></span></h1>
+            <script>
+                // Hero headlines: start at the next one on each refresh, slide lines
+                // up inside their own masks, then auto-cycle every few seconds.
+                (function () {
+                    var headlines = [
+                        { label: 'I build and run the systems businesses depend on.',
+                          lines: ['I build and <span class="accent">run</span>', 'the systems businesses', '<span class="accent">depend on</span>.'],
+                          linesMobile: ['I build and <span class="accent">run</span>', 'the systems', 'businesses', '<span class="accent">depend on</span>.'] },
+                        { label: 'Websites, servers, and tracking. Handled end to end.',
+                          lines: ['Websites, servers,', 'and tracking.', '<span class="accent">Handled end to end.</span>'],
+                          linesMobile: ['Websites, servers', 'and tracking.', '<span class="accent">Handled</span>', '<span class="accent">end to end.</span>'] },
+                        { label: 'Less downtime. More sales. Systems that just work.',
+                          lines: ['Less downtime.', 'More sales.', '<span class="accent">Systems that just work.</span>'],
+                          linesMobile: ['Less downtime.', 'More sales.', '<span class="accent">Systems that</span>', '<span class="accent">just work.</span>'] }
+                    ];
+                    var index = 0;
+                    try {
+                        var stored = parseInt(localStorage.getItem('portfolio-headline-index'), 10);
+                        if (!isNaN(stored)) index = (stored + 1) % headlines.length;
+                        localStorage.setItem('portfolio-headline-index', String(index));
+                    } catch (e) { /* storage unavailable: start at headline 1 */ }
+                    var el = document.getElementById('hero-headline');
+                    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    var timer = null, paused = false;
+                    function render() {
+                        el.className = 'hero-title reveal is-visible';
+                        el.setAttribute('aria-label', headlines[index].label);
+                        var lines = window.matchMedia('(max-width: 640px)').matches
+                            ? headlines[index].linesMobile : headlines[index].lines;
+                        el.innerHTML = lines.map(function (line, i) {
+                            return '<span class="line"><span class="line-inner" style="--i:' + i + '">' + line + '</span></span>';
+                        }).join('');
+                        requestAnimationFrame(function () {
+                            requestAnimationFrame(function () { el.classList.add('in'); });
+                        });
+                    }
+                    function schedule() {
+                        clearTimeout(timer);
+                        if (!reduced && !paused && !document.hidden) timer = setTimeout(next, 4200);
+                    }
+                    function next() {
+                        el.classList.remove('in');
+                        el.classList.add('out');
+                        setTimeout(function () {
+                            index = (index + 1) % headlines.length;
+                            try { localStorage.setItem('portfolio-headline-index', String(index)); } catch (e) {}
+                            render();
+                            schedule();
+                        }, 900);
+                    }
+                    var hero = el.closest('.hero');
+                    if (hero) {
+                        hero.addEventListener('mouseenter', function () { paused = true; clearTimeout(timer); });
+                        hero.addEventListener('mouseleave', function () { paused = false; schedule(); });
+                        hero.addEventListener('focusin', function () { paused = true; clearTimeout(timer); });
+                        hero.addEventListener('focusout', function () { paused = false; schedule(); });
+                    }
+                    document.addEventListener('visibilitychange', schedule);
+                    var mq = window.matchMedia('(max-width: 640px)');
+                    if (mq.addEventListener) mq.addEventListener('change', function () { render(); schedule(); });
+                    render();
+                    schedule();
+                })();
+            </script>
             <div class="hero-bottom reveal" style="--delay: 180ms;">
-                <p class="hero-desc">IT Manager at Herbs World Limited with <span id="exp-years">7+</span> years building and running the systems businesses depend on, from e-commerce platforms and custom internal tools to cloud infrastructure, network security, and automation workflows.</p>
+                <p class="hero-desc">I'm Imran, IT Manager at Herbs World Limited. I build and maintain e-commerce stores, servers, networks, and the automation behind them. Mostly self-hosted, always cost-conscious.</p>
                 <div class="hero-actions">
                     <a href="#contact" class="btn btn-accent">Get in Touch</a>
                     <a href="#projects" class="btn btn-outline">View Work</a>
                 </div>
+            </div>
+            <div class="proof-strip reveal" style="--delay: 240ms;">
+                <div class="proof-item"><span class="proof-num"><span id="exp-years">7+</span> YEARS</span><span class="proof-label">Professional work</span></div>
+                <div class="proof-item"><span class="proof-num">END TO END</span><span class="proof-label">Build · Run · Secure</span></div>
+                <div class="proof-item"><span class="proof-num">SELF-HOSTED</span><span class="proof-label">Cost-efficient first</span></div>
             </div>
         </section>
 
@@ -129,7 +193,7 @@
             <span>Docker</span><span class="sep">·</span>
             <span>Linux Admin</span><span class="sep">·</span>
             <span>n8n Automation</span><span class="sep">·</span>
-            <span>WordPress Dev</span><span class="sep">·</span>
+            <span>WordPress</span><span class="sep">·</span>
             <span>Network Security</span><span class="sep">·</span>
             <span>Self-hosting</span><span class="sep">·</span>
             <span>Nginx</span><span class="sep">·</span>
@@ -142,7 +206,7 @@
             <span>Docker</span><span class="sep">·</span>
             <span>Linux Admin</span><span class="sep">·</span>
             <span>n8n Automation</span><span class="sep">·</span>
-            <span>WordPress Dev</span><span class="sep">·</span>
+            <span>WordPress</span><span class="sep">·</span>
             <span>Network Security</span><span class="sep">·</span>
             <span>Self-hosting</span><span class="sep">·</span>
             <span>Nginx</span><span class="sep">·</span>
@@ -158,16 +222,14 @@
         <!-- SKILLS -->
         <section class="section" id="skills">
             <div class="section-header reveal">
-                <h2 class="section-title">SKILLS</h2>
+                <h2 class="section-title">What I do best.</h2>
                 <span class="section-tag">What I do</span>
             </div>
             <div class="skills-grid">
                 <div class="skill-card reveal" style="--delay: 40ms;">
                     <div class="skill-icon">01 · Infrastructure</div>
                     <div class="skill-name">Self-hosting &amp; Cloud</div>
-                    <div class="skill-desc">Running cloud infrastructure on Oracle Free Tier. Dockerized services,
-                        reverse proxies, SSL termination, and ZeroTier mesh networking across personal and enterprise
-                        environments.</div>
+                    <div class="skill-desc">I run small cloud servers the cost-efficient way: Docker services, reverse proxies, SSL, and mesh VPNs connecting home, office, and client systems.</div>
                     <div class="skill-tags">
                         <span class="tag">Docker</span>
                         <span class="tag">Portainer</span>
@@ -180,8 +242,7 @@
                 <div class="skill-card reveal" style="--delay: 90ms;">
                     <div class="skill-icon">02 · Networking</div>
                     <div class="skill-name">Network &amp; Security</div>
-                    <div class="skill-desc">Network security, VPN setup, mesh networking, and reverse proxy
-                        configuration. Managing DNS, SSL/TLS, and Cloudflare across personal and enterprise setups.
+                    <div class="skill-desc">Routers, VPNs, DNS, and Cloudflare, configured properly and documented. I manage networks for my home, my office, and client sites.
                     </div>
                     <div class="skill-tags">
                         <span class="tag">WireGuard</span>
@@ -195,12 +256,11 @@
                 <div class="skill-card reveal" style="--delay: 140ms;">
                     <div class="skill-icon">03 · IT Management</div>
                     <div class="skill-name">IT Operations</div>
-                    <div class="skill-desc">Managing IT infrastructure, hardware procurement, software licensing, and
-                        technical teams. Overseeing digital operations, SEO strategy, and end-user support at scale.
+                    <div class="skill-desc">Day-to-day IT for a real business: hardware, licensing, backups, SEO, and supporting the people who use the systems. No ticket queue, I am the queue.
                     </div>
                     <div class="skill-tags">
                         <span class="tag">IT Infrastructure</span>
-                        <span class="tag">Team Management</span>
+                        <span class="tag">Backups</span>
                         <span class="tag">SEO</span>
                         <span class="tag">Strategy</span>
                         <span class="tag">Support</span>
@@ -209,8 +269,7 @@
                 <div class="skill-card reveal" style="--delay: 190ms;">
                     <div class="skill-icon">04 · Automation &amp; Dev</div>
                     <div class="skill-name">Workflow &amp; Web</div>
-                    <div class="skill-desc">Building automation workflows with n8n, WordPress development, custom web
-                        builds, and scripting with JavaScript. Connecting tools to eliminate manual work.</div>
+                    <div class="skill-desc">n8n workflows, WordPress builds, and small custom tools that remove repetitive manual work instead of adding another dashboard.</div>
                     <div class="skill-tags">
                         <span class="tag">n8n</span>
                         <span class="tag">WordPress</span>
@@ -223,11 +282,10 @@
                 <div class="skill-card reveal" style="--delay: 240ms;">
                     <div class="skill-icon">05 · Web</div>
                     <div class="skill-name">UI/UX &amp; Design</div>
-                    <div class="skill-desc">End-to-end UI/UX design and implementation. Designing for usability while
-                        maintaining strong visual identity and brand consistency across digital products.</div>
+                    <div class="skill-desc">Interfaces designed in Adobe tools and built in code. Minimal, structured layouts, readable type, and dark/light themes done properly.</div>
                     <div class="skill-tags">
-                        <span class="tag">Figma</span>
-                        <span class="tag">XD</span>
+                        <span class="tag">Illustrator</span>
+                        <span class="tag">Photoshop</span>
                         <span class="tag">WordPress</span>
                         <span class="tag">SEO</span>
                         <span class="tag">HTML/CSS</span>
@@ -237,13 +295,12 @@
                 <div class="skill-card reveal" style="--delay: 290ms;">
                     <div class="skill-icon">06 · Creative</div>
                     <div class="skill-name">Media Production</div>
-                    <div class="skill-desc">Photo editing, video production, short films, live broadcast, and short-form
-                        content creation. 500+ videos produced across two YouTube channels since 2019.</div>
+                    <div class="skill-desc">Photo and video work since 2019: editing, motion graphics, and two YouTube channels. It is the creative side that keeps the technical work honest.</div>
                     <div class="skill-tags">
                         <span class="tag">Photoshop</span>
                         <span class="tag">Premiere Pro</span>
                         <span class="tag">After Effects</span>
-                        <span class="tag">Figma</span>
+                        <span class="tag">Illustrator</span>
                         <span class="tag">Cinema 4D</span>
                         <span class="tag">Live Streaming</span>
                     </div>
@@ -254,7 +311,7 @@
         <!-- PROJECTS -->
         <section class="section" id="projects">
             <div class="section-header reveal">
-                <h2 class="section-title">PROJECTS</h2>
+                <h2 class="section-title">Work that runs in production.</h2>
                 <span class="section-tag">Work &amp; builds</span>
             </div>
             <div class="projects-grid">
@@ -264,13 +321,14 @@
                     <div class="project-name">Herbs World</div>
                     <div class="project-type">E-commerce &amp; Corporate</div>
                     <div class="project-desc">Full website design, development, and ongoing IT management for Herbs
-                        World Limited. WordPress-based with custom UI, SEO optimization, and product catalog management.
-                        Primary client, in production since 2019.</div>
+                        World Limited: storefront, SEO, catalog, and server-side Purchase tracking with browser/server
+                        deduplication. Primary client, in production since 2019.</div>
                     <div class="project-footer">
                         <div class="project-tags">
                             <span class="tag">WordPress</span>
                             <span class="tag">UI/UX</span>
                             <span class="tag">SEO</span>
+                            <span class="tag">Tracking</span>
                         </div>
                         <span class="project-arrow">↗</span>
                     </div>
@@ -280,8 +338,7 @@
                     <div class="project-num">02 · Live Client</div>
                     <div class="project-name">Ajker Products</div>
                     <div class="project-type">E-commerce</div>
-                    <div class="project-desc">E-commerce platform design and development. Custom product pages, category
-                        management, and performance-optimized shopping experience built on WordPress and WooCommerce.
+                    <div class="project-desc">WooCommerce store I built and still maintain: product pages, checkout, backups, and a self-hosted file area for customer downloads.
                     </div>
                     <div class="project-footer">
                         <div class="project-tags">
@@ -297,8 +354,7 @@
                     <div class="project-num">03 · Live Client</div>
                     <div class="project-name">Rabeya Book House</div>
                     <div class="project-type">E-commerce &amp; Publishing</div>
-                    <div class="project-desc">Complete web presence for a book publisher and retailer. Custom design,
-                        full product catalog, and digital storefront built to reflect the brand's identity.</div>
+                    <div class="project-desc">Bookstore and publisher site with a large catalog and heavy campaign traffic. My job is keeping checkout fast and the site up when ads are running.</div>
                     <div class="project-footer">
                         <div class="project-tags">
                             <span class="tag">WordPress</span>
@@ -309,24 +365,8 @@
                     </div>
                 </a>
 
-                <div class="project-card reveal" style="cursor:default; --delay: 190ms;">
-                    <div class="project-num">04 · Internal Tool</div>
-                    <div class="project-name">HWL CRM</div>
-                    <div class="project-type">Sales &amp; Inventory System</div>
-                    <div class="project-desc">Custom CRM built for Herbs World Limited, managing the sales pipeline,
-                        inventory tracking, and internal operations. Replaced a manual spreadsheet workflow and is used
-                        daily by the team.</div>
-                    <div class="project-footer">
-                        <div class="project-tags">
-                            <span class="tag">CRM</span>
-                            <span class="tag">Inventory</span>
-                            <span class="tag">Custom Dev</span>
-                        </div>
-                    </div>
-                </div>
-
                 <a href="https://wordpress.org/plugins/notify-with-gowa/" target="_blank" rel="noopener" class="project-card reveal" style="--delay: 240ms;">
-                    <div class="project-num">05 · Open Source</div>
+                    <div class="project-num">04 · Open Source</div>
                     <div class="project-name">Notify with GOWA</div>
                     <div class="project-type">WordPress &amp; WooCommerce Plugin</div>
                     <div class="project-desc">Sends WooCommerce order alerts and customer messages over WhatsApp through
@@ -342,26 +382,38 @@
                     </div>
                 </a>
 
-                <div class="project-card reveal" style="cursor:default; --delay: 290ms;">
-                    <div class="project-num">06 · Content · 500+ Videos</div>
+                <a href="https://github.com/OmniTx/NeonIndex" target="_blank" rel="noopener" class="project-card reveal" style="--delay: 290ms;">
+                    <div class="project-num">05 · Open Source</div>
+                    <div class="project-name">NeonIndex</div>
+                    <div class="project-type">Self-Hosted File Manager</div>
+                    <div class="project-desc">Single-file PHP file manager rebuilt from scratch: uploads, folder ZIP
+                        downloads, README rendering, and a built-in PDF viewer. Runs on plain shared hosting,
+                        no build step, no database.</div>
+                    <div class="project-footer">
+                        <div class="project-tags">
+                            <span class="tag">PHP</span>
+                            <span class="tag">Self-hosted</span>
+                            <span class="tag">Open Source</span>
+                        </div>
+                        <span class="project-arrow">↗</span>
+                    </div>
+                </a>
+
+                <div class="project-card reveal" style="cursor:default; --delay: 340ms;">
+                    <div class="project-num">06 · Content</div>
                     <div class="project-name">immekun &amp; imranah</div>
                     <div class="project-type">Video Production &amp; Channels</div>
-                    <div class="project-desc">Managing and producing content for two YouTube channels since 2019, with over
-                        500 videos covering short-form content, After Effects motion work, and creative productions.
-                    </div>
+                    <div class="project-desc">Two YouTube channels since 2019: short-form content, After Effects
+                        motion work, and creative production. The design eye behind the technical work.</div>
                     <div class="project-footer">
                         <div class="project-tags">
                             <span class="tag">After Effects</span>
                             <span class="tag">Premiere Pro</span>
                             <span class="tag">Content</span>
                         </div>
-                        <div style="display:flex;gap:8px;margin-top:0;">
-                            <a href="https://www.youtube.com/@immekun" target="_blank" rel="noopener"
-                                style="font-family:var(--mono);font-size:0.55rem;letter-spacing:0.08em;color:var(--accent);text-decoration:none;">@immekun
-                                ↗</a>
-                            <a href="https://www.youtube.com/@imranah" target="_blank" rel="noopener"
-                                style="font-family:var(--mono);font-size:0.55rem;letter-spacing:0.08em;color:var(--accent);text-decoration:none;">@imranah
-                                ↗</a>
+                        <div style="display:flex;gap:10px;">
+                            <a href="https://www.youtube.com/@immekun" target="_blank" rel="noopener" class="project-channel">@immekun ↗</a>
+                            <a href="https://www.youtube.com/@imranah" target="_blank" rel="noopener" class="project-channel">@imranah ↗</a>
                         </div>
                     </div>
                 </div>
@@ -372,21 +424,18 @@
         <!-- EXPERIENCE -->
         <section class="section" id="experience">
             <div class="section-header reveal">
-                <h2 class="section-title">EXPERIENCE</h2>
+                <h2 class="section-title">Experience.</h2>
                 <span class="section-tag">Work history</span>
             </div>
             <div class="exp-list">
                 <div class="exp-item reveal" style="--delay: 50ms;">
                     <div class="exp-meta">
-                        <span class="exp-date">Jan 2019 - Present</span>
+                        <span class="exp-date">Nov 2019 - Present</span>
                         <span class="exp-org">Herbs World Limited</span>
                     </div>
                     <div>
                         <div class="exp-role">IT Manager</div>
-                        <div class="exp-desc">Sole IT lead responsible for all technical infrastructure, network
-                            security, and digital operations. Built and maintain the company's e-commerce platform,
-                            internal CRM, and cloud infrastructure. Reduced reliance on third-party tools by building
-                            custom solutions in-house. Lead a small team across IT support, SEO, and web operations.
+                        <div class="exp-desc">Responsible for the company's IT end to end: the e-commerce platform, internal CRM, servers, network security, SEO, and backups. Where a paid tool was overkill, I built the replacement in-house.
                         </div>
                         <div class="skill-tags" style="margin-top:16px;">
                             <span class="tag">WordPress</span>
@@ -404,9 +453,7 @@
                     </div>
                     <div>
                         <div class="exp-role">Freelance Developer &amp; Designer</div>
-                        <div class="exp-desc">Building websites, e-commerce platforms, and digital content for clients.
-                            Work spans WordPress development, UI/UX design, brand identity, 3D rendering, and video
-                            production. Clients range from retail businesses to independent professionals.</div>
+                        <div class="exp-desc">Websites, WooCommerce stores, and design work for small businesses and independent clients, alongside my full-time role. I take on work I can maintain properly, not everything that asks.</div>
                         <div class="skill-tags" style="margin-top:16px;">
                             <span class="tag">WordPress</span>
                             <span class="tag">Cinema 4D</span>
@@ -422,12 +469,11 @@
                 <div class="edu-label">Education</div>
                 <div class="edu-list">
                     <div class="edu-item">
-                        <div class="edu-date">Currently pursuing</div>
+                        <div class="edu-date">In progress</div>
                         <div>
-                            <div class="edu-name">Bachelor's Degree - Govt. Bangla College, Dhaka University affiliation
+                            <div class="edu-name">Bachelor's degree - Govt. Bangla College
                             </div>
-                            <div class="edu-detail">One of seven colleges affiliated with the University of Dhaka
-                                (transitioning to Dhaka Central University).</div>
+                            <div class="edu-detail">Affiliated with the University of Dhaka.</div>
                         </div>
                     </div>
                     <div class="edu-item">
@@ -446,24 +492,24 @@
         <!-- GITHUB -->
         <section class="section" id="github">
             <div class="section-header reveal">
-                <h2 class="section-title">OPEN SOURCE</h2>
+                <h2 class="section-title">Open source.</h2>
                 <span class="section-tag">github.com/omnitx</span>
             </div>
             <div class="github-stats">
                 <div class="gh-stat reveal" style="--delay: 40ms;">
-                    <div class="gh-num" id="gh-repos">0</div>
+                    <div class="gh-num" id="gh-repos">–</div>
                     <div class="gh-label">Repositories</div>
                 </div>
                 <div class="gh-stat reveal" style="--delay: 90ms;">
-                    <div class="gh-num" id="gh-followers">0</div>
+                    <div class="gh-num" id="gh-followers">–</div>
                     <div class="gh-label">Followers</div>
                 </div>
                 <div class="gh-stat reveal" style="--delay: 140ms;">
-                    <div class="gh-num" id="gh-stars">0</div>
+                    <div class="gh-num" id="gh-stars">–</div>
                     <div class="gh-label">Stars Earned</div>
                 </div>
                 <div class="gh-stat reveal" style="--delay: 190ms;">
-                    <div class="gh-num" id="gh-forks">0</div>
+                    <div class="gh-num" id="gh-forks">–</div>
                     <div class="gh-label">Forks</div>
                 </div>
             </div>
@@ -474,59 +520,65 @@
         <!-- CONTACT -->
         <section class="section" id="contact">
             <div class="section-header reveal">
-                <h2 class="section-title">CONTACT</h2>
-                <span class="section-tag">Available for work</span>
+                <h2 class="section-title">Let's build something that stays up.</h2>
+                <span class="section-tag">Usually replies within a day</span>
             </div>
             <div class="contact-grid">
-                <a href="mailto:imranomnitx@duck.com" class="contact-card reveal" style="--delay: 40ms;">
+                <div class="contact-card reveal" style="--delay: 40ms;">
                     <div>
                         <span class="contact-label">Email</span>
-                        <span class="contact-value" style="display:block;">imranomnitx@duck.com</span>
+                        <a class="contact-value" style="display:block;" href="mailto:imranomnitx@duck.com">imranomnitx@duck.com</a>
                     </div>
                     <button type="button" class="copy-pill" id="copy-email">Copy</button>
-                </a>
+                </div>
                 <a href="https://wa.me/8801840538790" target="_blank" rel="noopener" class="contact-card reveal" style="--delay: 90ms;">
                     <div>
                         <span class="contact-label">WhatsApp</span>
                         <span class="contact-value" style="display:block;">+880 1840-538790 ↗</span>
                     </div>
-                    <span style="font-family:var(--mono);font-size:0.55rem;color:var(--accent);">Direct Message</span>
+                    <span class="contact-note">Direct Message</span>
                 </a>
                 <a href="https://github.com/omnitx" target="_blank" rel="noopener" class="contact-card reveal" style="--delay: 140ms;">
                     <div>
                         <span class="contact-label">GitHub</span>
                         <span class="contact-value" style="display:block;">github.com/omnitx ↗</span>
                     </div>
-                    <span style="font-family:var(--mono);font-size:0.55rem;color:var(--accent);">Code &amp; Repos</span>
+                    <span class="contact-note">Code &amp; Repos</span>
                 </a>
                 <a href="https://linktr.ee/immekun" target="_blank" rel="noopener" class="contact-card reveal" style="--delay: 190ms;">
                     <div>
                         <span class="contact-label">Linktree</span>
                         <span class="contact-value" style="display:block;">linktr.ee/immekun ↗</span>
                     </div>
-                    <span style="font-family:var(--mono);font-size:0.55rem;color:var(--accent);">Channels &amp; Media</span>
+                    <span class="contact-note">Channels &amp; Media</span>
                 </a>
             </div>
 
-            <!-- Compact Scope Launcher from New Build -->
+            <!-- WhatsApp starter: pick a problem, preview the exact message -->
             <div class="scope-card reveal" style="--delay: 220ms;">
                 <div>
-                    <div class="scope-kicker">INITIATE A TECHNICAL SCOPE</div>
-                    <h3 class="scope-title">Looking for a systems build or audit?</h3>
-                    <p class="scope-desc">Select an engagement focus below to format a technical scope and open directly in WhatsApp or email.</p>
+                    <div class="scope-kicker">Start on WhatsApp</div>
+                    <h3 class="scope-title">Tell me what's broken.</h3>
+                    <p class="scope-desc">Pick the closest one and add a line if you want. WhatsApp opens with the
+                        message ready to send. Nothing is sent until you press send there.</p>
+                    <div class="scope-chips" role="group" aria-label="What do you need help with?">
+                        <button type="button" class="scope-chip is-active" aria-pressed="true" data-msg="Hi Imran, my WooCommerce store needs help.">Store needs fixing</button>
+                        <button type="button" class="scope-chip" aria-pressed="false" data-msg="Hi Imran, I need help with a server or hosting setup.">Server / hosting</button>
+                        <button type="button" class="scope-chip" aria-pressed="false" data-msg="Hi Imran, my ad tracking looks wrong and I need it checked.">Tracking is wrong</button>
+                        <button type="button" class="scope-chip" aria-pressed="false" data-msg="Hi Imran, I want to automate some repetitive work.">Automation</button>
+                        <button type="button" class="scope-chip" aria-pressed="false" data-msg="Hi Imran, I need a website built or rebuilt.">New website</button>
+                        <button type="button" class="scope-chip" aria-pressed="false" data-msg="Hi Imran, I have a technical problem I need help with.">Something else</button>
+                    </div>
                 </div>
                 <div class="scope-form">
-                    <select id="scope-focus" class="scope-select">
-                        <option value="Zero-Trust Server &amp; Network Hardening">Zero-Trust Server &amp; Network Hardening</option>
-                        <option value="n8n / WhatsApp Automation">n8n / WhatsApp Automation</option>
-                        <option value="Custom CRM &amp; Inventory System">Custom CRM &amp; Inventory System</option>
-                        <option value="High-Performance WooCommerce Store">High-Performance WooCommerce Store</option>
-                        <option value="Docker &amp; Cloud Migration">Docker &amp; Cloud Migration</option>
-                    </select>
-                    <input type="text" id="scope-notes" class="scope-input" placeholder="Optional notes: current stack, domain, or goals..." />
+                    <input type="text" id="scope-notes" class="scope-input" aria-label="Add a detail, optional" placeholder="Add a detail (optional)" />
+                    <div class="scope-preview">
+                        <span class="scope-preview-label">Message preview</span>
+                        <p id="scope-preview-text">Hi Imran, my WooCommerce store needs help.</p>
+                    </div>
                     <div class="scope-btns">
-                        <button type="button" class="btn btn-accent" id="send-wa" style="font-size:0.58rem;padding:8px 12px;">WhatsApp ↗</button>
-                        <button type="button" class="btn btn-outline" id="send-mail" style="font-size:0.58rem;padding:8px 12px;">Email →</button>
+                        <button type="button" class="btn btn-accent" id="send-wa">Open WhatsApp ↗</button>
+                        <button type="button" class="btn btn-outline" id="send-mail">Send by email →</button>
                     </div>
                 </div>
             </div>
