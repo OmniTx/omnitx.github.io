@@ -1436,3 +1436,121 @@ a.contact-value:hover {
         white-space: nowrap;
     }
 }
+
+/* ===== RESOLUTION PASS: 768 / 1080 / 1440 / 2160 ===== */
+/* Tablet (incl. 768): two columns, not one giant column */
+@media (max-width: 1024px) and (min-width: 641px) {
+    .skills-grid, .projects-grid, .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-title {
+        font-size: clamp(2.6rem, 6.4vw, 5rem);
+    }
+}
+
+@media (max-width: 768px) and (min-width: 641px) {
+    .github-stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .exp-item {
+        grid-template-columns: 200px 1fr;
+        gap: 24px;
+    }
+
+    .edu-item {
+        grid-template-columns: 200px 1fr;
+        gap: 24px;
+    }
+
+    .scope-btns {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Header wraps only on phones, one row from tablet up */
+@media (min-width: 641px) and (max-width: 768px) {
+    .header {
+        flex-wrap: nowrap;
+    }
+
+    nav {
+        order: initial;
+        width: auto;
+        overflow-x: visible;
+        padding-top: 0;
+        justify-content: flex-start;
+        gap: 20px;
+    }
+
+    .cmd-badge {
+        display: none;
+    }
+}
+
+/* Large screens: big text keeps growing instead of stopping at 1200px */
+@media (min-width: 1440px) {
+    .page {
+        max-width: 1280px;
+    }
+
+    .hero-title {
+        font-size: clamp(5.75rem, 7vw, 6.25rem);
+    }
+}
+
+@media (min-width: 1800px) {
+    .page {
+        max-width: 1400px;
+    }
+
+    .hero-title {
+        font-size: 6.75rem;
+    }
+
+    .section-title {
+        font-size: 3.1rem;
+    }
+
+    .hero-desc {
+        font-size: 1.15rem;
+        max-width: 640px;
+    }
+}
+
+@media (min-width: 2400px) {
+    html {
+        font-size: 17px;
+    }
+
+    .page {
+        max-width: 1520px;
+    }
+
+    .hero-title {
+        font-size: 118px;
+    }
+
+    .section-title {
+        font-size: 54px;
+    }
+}
+
+@media (min-width: 3200px) {
+    html {
+        font-size: 18.5px;
+    }
+
+    .page {
+        max-width: 1680px;
+    }
+
+    .hero-title {
+        font-size: 132px;
+    }
+
+    .section-title {
+        font-size: 60px;
+    }
+}
