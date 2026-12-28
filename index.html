@@ -116,11 +116,14 @@
                 (function () {
                     var headlines = [
                         { label: 'I build and run the systems businesses depend on.',
-                          lines: ['I build and <span class="accent">run</span>', 'the systems businesses', '<span class="accent">depend on</span>.'] },
+                          lines: ['I build and <span class="accent">run</span>', 'the systems businesses', '<span class="accent">depend on</span>.'],
+                          linesMobile: ['I build and <span class="accent">run</span>', 'the systems', 'businesses', '<span class="accent">depend on</span>.'] },
                         { label: 'Websites, servers, and tracking. Handled end to end.',
-                          lines: ['Websites, servers,', 'and tracking.', '<span class="accent">Handled end to end.</span>'] },
+                          lines: ['Websites, servers,', 'and tracking.', '<span class="accent">Handled end to end.</span>'],
+                          linesMobile: ['Websites, servers', 'and tracking.', '<span class="accent">Handled</span>', '<span class="accent">end to end.</span>'] },
                         { label: 'Less downtime. More sales. Systems that just work.',
-                          lines: ['Less downtime.', 'More sales.', '<span class="accent">Systems that just work.</span>'] }
+                          lines: ['Less downtime.', 'More sales.', '<span class="accent">Systems that just work.</span>'],
+                          linesMobile: ['Less downtime.', 'More sales.', '<span class="accent">Systems that</span>', '<span class="accent">just work.</span>'] }
                     ];
                     var index = 0;
                     try {
@@ -134,7 +137,9 @@
                     function render() {
                         el.className = 'hero-title reveal is-visible';
                         el.setAttribute('aria-label', headlines[index].label);
-                        el.innerHTML = headlines[index].lines.map(function (line, i) {
+                        var lines = window.matchMedia('(max-width: 640px)').matches
+                            ? headlines[index].linesMobile : headlines[index].lines;
+                        el.innerHTML = lines.map(function (line, i) {
                             return '<span class="line"><span class="line-inner" style="--i:' + i + '">' + line + '</span></span>';
                         }).join('');
                         requestAnimationFrame(function () {
@@ -163,12 +168,14 @@
                         hero.addEventListener('focusout', function () { paused = false; schedule(); });
                     }
                     document.addEventListener('visibilitychange', schedule);
+                    var mq = window.matchMedia('(max-width: 640px)');
+                    if (mq.addEventListener) mq.addEventListener('change', function () { render(); schedule(); });
                     render();
                     schedule();
                 })();
             </script>
             <div class="hero-bottom reveal" style="--delay: 180ms;">
-                <p class="hero-desc">IT Manager at Herbs World Limited with <span id="exp-years">7+</span> years building and running the systems businesses depend on, from e-commerce platforms and custom internal tools to cloud infrastructure, network security, and automation workflows.</p>
+                <p class="hero-desc">I'm Imran, IT Manager at Herbs World Limited. For <span id="exp-years">7+</span> years I've built and maintained e-commerce stores, servers, networks, and the automation behind them. Mostly self-hosted, always cost-conscious.</p>
                 <div class="hero-actions">
                     <a href="#contact" class="btn btn-accent">Get in Touch</a>
                     <a href="#projects" class="btn btn-outline">View Work</a>
@@ -226,9 +233,7 @@
                 <div class="skill-card reveal" style="--delay: 40ms;">
                     <div class="skill-icon">01 · Infrastructure</div>
                     <div class="skill-name">Self-hosting &amp; Cloud</div>
-                    <div class="skill-desc">Running cloud infrastructure on Oracle Free Tier. Dockerized services,
-                        reverse proxies, SSL termination, and ZeroTier mesh networking across personal and enterprise
-                        environments.</div>
+                    <div class="skill-desc">I run small cloud servers the cost-efficient way: Docker services, reverse proxies, SSL, and mesh VPNs connecting home, office, and client systems.</div>
                     <div class="skill-tags">
                         <span class="tag">Docker</span>
                         <span class="tag">Portainer</span>
@@ -241,8 +246,7 @@
                 <div class="skill-card reveal" style="--delay: 90ms;">
                     <div class="skill-icon">02 · Networking</div>
                     <div class="skill-name">Network &amp; Security</div>
-                    <div class="skill-desc">Network security, VPN setup, mesh networking, and reverse proxy
-                        configuration. Managing DNS, SSL/TLS, and Cloudflare across personal and enterprise setups.
+                    <div class="skill-desc">Routers, VPNs, DNS, and Cloudflare, configured properly and documented. I manage networks for my home, my office, and client sites.
                     </div>
                     <div class="skill-tags">
                         <span class="tag">WireGuard</span>
@@ -256,8 +260,7 @@
                 <div class="skill-card reveal" style="--delay: 140ms;">
                     <div class="skill-icon">03 · IT Management</div>
                     <div class="skill-name">IT Operations</div>
-                    <div class="skill-desc">Managing IT infrastructure, hardware procurement, software licensing, and
-                        technical teams. Overseeing digital operations, SEO strategy, and end-user support at scale.
+                    <div class="skill-desc">Day-to-day IT for a real business: hardware, licensing, backups, SEO, and supporting the people who use the systems. No ticket queue, I am the queue.
                     </div>
                     <div class="skill-tags">
                         <span class="tag">IT Infrastructure</span>
@@ -270,8 +273,7 @@
                 <div class="skill-card reveal" style="--delay: 190ms;">
                     <div class="skill-icon">04 · Automation &amp; Dev</div>
                     <div class="skill-name">Workflow &amp; Web</div>
-                    <div class="skill-desc">Building automation workflows with n8n, WordPress development, custom web
-                        builds, and scripting with JavaScript. Connecting tools to eliminate manual work.</div>
+                    <div class="skill-desc">n8n workflows, WordPress builds, and small custom tools that remove repetitive manual work instead of adding another dashboard.</div>
                     <div class="skill-tags">
                         <span class="tag">n8n</span>
                         <span class="tag">WordPress</span>
@@ -284,8 +286,7 @@
                 <div class="skill-card reveal" style="--delay: 240ms;">
                     <div class="skill-icon">05 · Web</div>
                     <div class="skill-name">UI/UX &amp; Design</div>
-                    <div class="skill-desc">End-to-end UI/UX design and implementation. Designing for usability while
-                        maintaining strong visual identity and brand consistency across digital products.</div>
+                    <div class="skill-desc">Interfaces designed in Adobe tools and built in code. Minimal, structured layouts, readable type, and dark/light themes done properly.</div>
                     <div class="skill-tags">
                         <span class="tag">Illustrator</span>
                         <span class="tag">Photoshop</span>
@@ -298,8 +299,7 @@
                 <div class="skill-card reveal" style="--delay: 290ms;">
                     <div class="skill-icon">06 · Creative</div>
                     <div class="skill-name">Media Production</div>
-                    <div class="skill-desc">Photo editing, video production, short films, live broadcast, and short-form
-                        content creation. 500+ videos produced across two YouTube channels since 2019.</div>
+                    <div class="skill-desc">Photo and video work since 2019: editing, motion graphics, and two YouTube channels. It is the creative side that keeps the technical work honest.</div>
                     <div class="skill-tags">
                         <span class="tag">Photoshop</span>
                         <span class="tag">Premiere Pro</span>
@@ -342,8 +342,7 @@
                     <div class="project-num">02 · Live Client</div>
                     <div class="project-name">Ajker Products</div>
                     <div class="project-type">E-commerce</div>
-                    <div class="project-desc">E-commerce platform design and development. Custom product pages, category
-                        management, and performance-optimized shopping experience built on WordPress and WooCommerce.
+                    <div class="project-desc">WooCommerce store I built and still maintain: product pages, checkout, backups, and a self-hosted file area for customer downloads.
                     </div>
                     <div class="project-footer">
                         <div class="project-tags">
@@ -359,8 +358,7 @@
                     <div class="project-num">03 · Live Client</div>
                     <div class="project-name">Rabeya Book House</div>
                     <div class="project-type">E-commerce &amp; Publishing</div>
-                    <div class="project-desc">Complete web presence for a book publisher and retailer. Custom design,
-                        full product catalog, and digital storefront built to reflect the brand's identity.</div>
+                    <div class="project-desc">Bookstore and publisher site with a large catalog and heavy campaign traffic. My job is keeping checkout fast and the site up when ads are running.</div>
                     <div class="project-footer">
                         <div class="project-tags">
                             <span class="tag">WordPress</span>
@@ -438,10 +436,7 @@
                     </div>
                     <div>
                         <div class="exp-role">IT Manager</div>
-                        <div class="exp-desc">Sole IT lead responsible for all technical infrastructure, network
-                            security, and digital operations. Built and maintain the company's e-commerce platform,
-                            internal CRM, and cloud infrastructure. Reduced reliance on third-party tools by building
-                            custom solutions in-house. Lead a small team across IT support, SEO, and web operations.
+                        <div class="exp-desc">Responsible for the company's IT end to end: the e-commerce platform, internal CRM, servers, network security, SEO, and backups. Where a paid tool was overkill, I built the replacement in-house.
                         </div>
                         <div class="skill-tags" style="margin-top:16px;">
                             <span class="tag">WordPress</span>
@@ -459,9 +454,7 @@
                     </div>
                     <div>
                         <div class="exp-role">Freelance Developer &amp; Designer</div>
-                        <div class="exp-desc">Building websites, e-commerce platforms, and digital content for clients.
-                            Work spans WordPress development, UI/UX design, brand identity, 3D rendering, and video
-                            production. Clients range from retail businesses to independent professionals.</div>
+                        <div class="exp-desc">Websites, WooCommerce stores, and design work for small businesses and independent clients, alongside my full-time role. I take on work I can maintain properly, not everything that asks.</div>
                         <div class="skill-tags" style="margin-top:16px;">
                             <span class="tag">WordPress</span>
                             <span class="tag">Cinema 4D</span>
@@ -530,7 +523,7 @@
         <section class="section" id="contact">
             <div class="section-header reveal">
                 <h2 class="section-title">Let's build something that stays up.</h2>
-                <span class="section-tag">Available for work</span>
+                <span class="section-tag">Usually replies within a day</span>
             </div>
             <div class="contact-grid">
                 <div class="contact-card reveal" style="--delay: 40ms;">
@@ -563,25 +556,31 @@
                 </a>
             </div>
 
-            <!-- Compact Scope Launcher from New Build -->
+            <!-- WhatsApp starter: pick a problem, preview the exact message -->
             <div class="scope-card reveal" style="--delay: 220ms;">
                 <div>
-                    <div class="scope-kicker">INITIATE A TECHNICAL SCOPE</div>
-                    <h3 class="scope-title">Looking for a systems build or audit?</h3>
-                    <p class="scope-desc">Select an engagement focus below to format a technical scope and open directly in WhatsApp or email.</p>
+                    <div class="scope-kicker">Start on WhatsApp</div>
+                    <h3 class="scope-title">Tell me what's broken.</h3>
+                    <p class="scope-desc">Pick the closest one and add a line if you want. WhatsApp opens with the
+                        message ready to send. Nothing is sent until you press send there.</p>
+                    <div class="scope-chips" role="group" aria-label="What do you need help with?">
+                        <button type="button" class="scope-chip is-active" aria-pressed="true" data-msg="Hi Imran, my WooCommerce store needs help.">My store needs fixing</button>
+                        <button type="button" class="scope-chip" aria-pressed="false" data-msg="Hi Imran, I need help with a server or hosting setup.">Server / hosting help</button>
+                        <button type="button" class="scope-chip" aria-pressed="false" data-msg="Hi Imran, my ad tracking looks wrong and I need it checked.">Tracking looks wrong</button>
+                        <button type="button" class="scope-chip" aria-pressed="false" data-msg="Hi Imran, I want to automate some repetitive work.">Automation / WhatsApp</button>
+                        <button type="button" class="scope-chip" aria-pressed="false" data-msg="Hi Imran, I need a website built or rebuilt.">New website</button>
+                        <button type="button" class="scope-chip" aria-pressed="false" data-msg="Hi Imran, I have a technical problem I need help with.">Something else</button>
+                    </div>
                 </div>
                 <div class="scope-form">
-                    <select id="scope-focus" class="scope-select" aria-label="Engagement focus">
-                        <option value="Zero-Trust Server &amp; Network Hardening">Zero-Trust Server &amp; Network Hardening</option>
-                        <option value="n8n / WhatsApp Automation">n8n / WhatsApp Automation</option>
-                        <option value="Custom CRM &amp; Inventory System">Custom CRM &amp; Inventory System</option>
-                        <option value="High-Performance WooCommerce Store">High-Performance WooCommerce Store</option>
-                        <option value="Docker &amp; Cloud Migration">Docker &amp; Cloud Migration</option>
-                    </select>
-                    <input type="text" id="scope-notes" class="scope-input" aria-label="Project notes" placeholder="Stack, domain, or goals..." />
+                    <input type="text" id="scope-notes" class="scope-input" aria-label="Add a detail, optional" placeholder="Add a detail (optional): domain, error, deadline..." />
+                    <div class="scope-preview">
+                        <span class="scope-preview-label">Message preview</span>
+                        <p id="scope-preview-text">Hi Imran, my WooCommerce store needs help.</p>
+                    </div>
                     <div class="scope-btns">
-                        <button type="button" class="btn btn-accent" id="send-wa" style="padding:8px 12px;">WhatsApp ↗</button>
-                        <button type="button" class="btn btn-outline" id="send-mail" style="padding:8px 12px;">Email →</button>
+                        <button type="button" class="btn btn-accent" id="send-wa">Open WhatsApp ↗</button>
+                        <button type="button" class="btn btn-outline" id="send-mail">Send by email →</button>
                     </div>
                 </div>
             </div>

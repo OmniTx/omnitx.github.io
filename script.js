@@ -158,32 +158,38 @@ function showCopied() {
     setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);
 }
 
-// Scope Dispatch Builder
-function getScopeText() {
-    const focus = document.getElementById('scope-focus')?.value || 'Technical Build';
-    const notes = (document.getElementById('scope-notes')?.value || '').trim() || 'Looking to discuss a technical scope.';
-    return `Hi Imran,\nFocus: ${focus}\nDetails: ${notes}`;
-}
-
-const sendWaBtn = document.getElementById('send-wa');
-if (sendWaBtn) {
-    sendWaBtn.addEventListener('click', () => {
+// WhatsApp Starter (chips + live message preview)
+(function () {
+    const chips = document.querySelectorAll('.scope-chip');
+    const notesEl = document.getElementById('scope-notes');
+    const previewEl = document.getElementById('scope-preview-text');
+    if (!chips.length || !previewEl) return;
+    let base = chips[0].dataset.msg;
+    function message() {
+        const notes = (notesEl?.value || '').trim();
+        return notes ? `${base} ${notes}` : base;
+    }
+    function update() { previewEl.textContent = message(); }
+    chips.forEach(chip => chip.addEventListener('click', () => {
+        chips.forEach(c => { c.classList.remove('is-active'); c.setAttribute('aria-pressed', 'false'); });
+        chip.classList.add('is-active');
+        chip.setAttribute('aria-pressed', 'true');
+        base = chip.dataset.msg;
+        update();
+    }));
+    if (notesEl) notesEl.addEventListener('input', update);
+    const sendWaBtn = document.getElementById('send-wa');
+    if (sendWaBtn) sendWaBtn.addEventListener('click', () => {
         trackEvent('scope-send-wa', 'Scope Sent via WhatsApp');
-        const msg = encodeURIComponent(getScopeText());
-        window.open(`https://wa.me/8801840538790?text=${msg}`, '_blank', 'noopener');
+        window.open(`https://wa.me/8801840538790?text=${encodeURIComponent(message())}`, '_blank', 'noopener');
     });
-}
-
-const sendMailBtn = document.getElementById('send-mail');
-if (sendMailBtn) {
-    sendMailBtn.addEventListener('click', () => {
+    const sendMailBtn = document.getElementById('send-mail');
+    if (sendMailBtn) sendMailBtn.addEventListener('click', () => {
         trackEvent('scope-send-mail', 'Scope Sent via Email');
-        const focus = document.getElementById('scope-focus')?.value || 'Technical Build';
-        const subject = encodeURIComponent(`Technical Scope: ${focus}`);
-        const body = encodeURIComponent(getScopeText());
-        window.location.href = `mailto:imranomnitx@duck.com?subject=${subject}&body=${body}`;
+        window.location.href = `mailto:imranomnitx@duck.com?subject=${encodeURIComponent('Work enquiry')}&body=${encodeURIComponent(message())}`;
     });
-}
+    update();
+})();
 
 // Command Palette (Cmd+K / Ctrl+K)
 const cmdOverlay = document.getElementById('cmd-overlay');
