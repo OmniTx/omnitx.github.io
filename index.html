@@ -111,8 +111,8 @@
             </div>
             <h1 class="hero-title reveal" id="hero-headline" style="--delay: 110ms;" aria-label="I build and run the systems businesses depend on."><span class="line"><span class="line-inner" style="--i:0">I build and <span class="accent">run</span></span></span><span class="line"><span class="line-inner" style="--i:1">the systems businesses</span></span><span class="line"><span class="line-inner" style="--i:2"><span class="accent">depend on</span>.</span></span></h1>
             <script>
-                // Rotate the hero headline on each refresh: 1 -> 2 -> 3 -> 1 ...
-                // Each line slides up inside its own mask, one line after the next.
+                // Hero headlines: start at the next one on each refresh, slide lines
+                // up inside their own masks, then auto-cycle every few seconds.
                 (function () {
                     var headlines = [
                         { label: 'I build and run the systems businesses depend on.',
@@ -127,15 +127,44 @@
                         var stored = parseInt(localStorage.getItem('portfolio-headline-index'), 10);
                         if (!isNaN(stored)) index = (stored + 1) % headlines.length;
                         localStorage.setItem('portfolio-headline-index', String(index));
-                    } catch (e) { /* storage unavailable: keep headline 1 */ }
+                    } catch (e) { /* storage unavailable: start at headline 1 */ }
                     var el = document.getElementById('hero-headline');
-                    el.setAttribute('aria-label', headlines[index].label);
-                    el.innerHTML = headlines[index].lines.map(function (line, i) {
-                        return '<span class="line"><span class="line-inner" style="--i:' + i + '">' + line + '</span></span>';
-                    }).join('');
-                    requestAnimationFrame(function () {
-                        requestAnimationFrame(function () { el.classList.add('in'); });
-                    });
+                    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    var timer = null, paused = false;
+                    function render() {
+                        el.className = 'hero-title reveal is-visible';
+                        el.setAttribute('aria-label', headlines[index].label);
+                        el.innerHTML = headlines[index].lines.map(function (line, i) {
+                            return '<span class="line"><span class="line-inner" style="--i:' + i + '">' + line + '</span></span>';
+                        }).join('');
+                        requestAnimationFrame(function () {
+                            requestAnimationFrame(function () { el.classList.add('in'); });
+                        });
+                    }
+                    function schedule() {
+                        clearTimeout(timer);
+                        if (!reduced && !paused && !document.hidden) timer = setTimeout(next, 4200);
+                    }
+                    function next() {
+                        el.classList.remove('in');
+                        el.classList.add('out');
+                        setTimeout(function () {
+                            index = (index + 1) % headlines.length;
+                            try { localStorage.setItem('portfolio-headline-index', String(index)); } catch (e) {}
+                            render();
+                            schedule();
+                        }, 900);
+                    }
+                    var hero = el.closest('.hero');
+                    if (hero) {
+                        hero.addEventListener('mouseenter', function () { paused = true; clearTimeout(timer); });
+                        hero.addEventListener('mouseleave', function () { paused = false; schedule(); });
+                        hero.addEventListener('focusin', function () { paused = true; clearTimeout(timer); });
+                        hero.addEventListener('focusout', function () { paused = false; schedule(); });
+                    }
+                    document.addEventListener('visibilitychange', schedule);
+                    render();
+                    schedule();
                 })();
             </script>
             <div class="hero-bottom reveal" style="--delay: 180ms;">

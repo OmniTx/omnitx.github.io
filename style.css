@@ -253,6 +253,11 @@ nav a:hover {
     transform: translateY(0);
 }
 
+.hero-title.out .line-inner {
+    transform: translateY(-140%);
+    transition-duration: 0.55s;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .hero-title .line-inner {
         transform: none;
