@@ -1488,3 +1488,29 @@ a.contact-value:hover {
         font-size: 60px;
     }
 }
+
+/* Footer alternate domains (restored at Imran's request) */
+.footer-domains {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.footer-domains a {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-domains a:hover {
+    color: var(--accent);
+}
+
+@media (max-width: 640px) {
+    .footer-domains {
+        gap: 10px 14px;
+    }
+}
