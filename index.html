@@ -56,7 +56,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=block"
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=block"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script data-goatcounter="https://omnitx.goatcounter.com/count"
@@ -107,10 +107,35 @@
                 <span class="pulse-dot"></span>
                 <span>IT Manager · Developer · Infrastructure · Dhaka, BD</span>
             </div>
-            <h1 class="hero-title reveal" style="--delay: 110ms;">
-                <span class="solid">IMRAN</span>
-                <span class="outline">AHMED</span>
-            </h1>
+            <h1 class="hero-title reveal" id="hero-headline" style="--delay: 110ms;" aria-label="I build and run the systems businesses depend on."><span class="line"><span class="line-inner" style="--i:0">I build and <span class="accent">run</span></span></span><span class="line"><span class="line-inner" style="--i:1">the systems businesses</span></span><span class="line"><span class="line-inner" style="--i:2"><span class="accent">depend on</span>.</span></span></h1>
+            <script>
+                // Rotate the hero headline on each refresh: 1 -> 2 -> 3 -> 1 ...
+                // Each line slides up inside its own mask, one line after the next.
+                (function () {
+                    var headlines = [
+                        { label: 'I build and run the systems businesses depend on.',
+                          lines: ['I build and <span class="accent">run</span>', 'the systems businesses', '<span class="accent">depend on</span>.'] },
+                        { label: 'Websites, servers, and tracking. Handled end to end.',
+                          lines: ['Websites, servers,', 'and tracking.', '<span class="accent">Handled end to end.</span>'] },
+                        { label: 'Less downtime. More sales. Systems that just work.',
+                          lines: ['Less downtime.', 'More sales.', '<span class="accent">Systems that just work.</span>'] }
+                    ];
+                    var index = 0;
+                    try {
+                        var stored = parseInt(localStorage.getItem('portfolio-headline-index'), 10);
+                        if (!isNaN(stored)) index = (stored + 1) % headlines.length;
+                        localStorage.setItem('portfolio-headline-index', String(index));
+                    } catch (e) { /* storage unavailable: keep headline 1 */ }
+                    var el = document.getElementById('hero-headline');
+                    el.setAttribute('aria-label', headlines[index].label);
+                    el.innerHTML = headlines[index].lines.map(function (line, i) {
+                        return '<span class="line"><span class="line-inner" style="--i:' + i + '">' + line + '</span></span>';
+                    }).join('');
+                    requestAnimationFrame(function () {
+                        requestAnimationFrame(function () { el.classList.add('in'); });
+                    });
+                })();
+            </script>
             <div class="hero-bottom reveal" style="--delay: 180ms;">
                 <p class="hero-desc">IT Manager at Herbs World Limited with <span id="exp-years">7+</span> years building and running the systems businesses depend on, from e-commerce platforms and custom internal tools to cloud infrastructure, network security, and automation workflows.</p>
                 <div class="hero-actions">
