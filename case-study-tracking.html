@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>Case Study: Server-Side Tracking Without the Monthly Platform Fee - Imran Ahmed</title>
+    <meta name="description"
+        content="Self-hosted server-side tracking for WooCommerce: browser and server Purchase events deduplicated, 99.2% catalog match, hybrid COD timing. Built and verified in production by Imran Ahmed.">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="canonical" href="https://imran.mvp.bd/case-study-tracking.html">
+
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://imran.mvp.bd/case-study-tracking.html">
+    <meta property="og:title" content="Case Study: Server-Side Tracking Without the Monthly Platform Fee">
+    <meta property="og:description"
+        content="Browser and server Purchase events deduplicated, 99.2% catalog match, hybrid COD timing. Self-hosted tracking, verified in Meta Test Events.">
+    <meta property="og:image" content="https://imran.mvp.bd/assets/w_logo-2.png">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Case Study: Server-Side Tracking Without the Monthly Platform Fee">
+    <meta name="twitter:description"
+        content="Browser and server Purchase events deduplicated, 99.2% catalog match, hybrid COD timing. Self-hosted tracking, verified in Meta Test Events.">
+    <meta name="twitter:image" content="https://imran.mvp.bd/assets/w_logo-2.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;700;800&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20261228-4">
+    <script data-goatcounter="https://omnitx.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#case-study">Skip to content</a>
+
+    <div class="page">
+
+        <!-- HEADER -->
+        <header class="header">
+            <a href="index.html" class="brand">IMRAN<span>.</span>AHMED</a>
+            <nav>
+                <a href="index.html#skills">Skills</a>
+                <a href="index.html#projects">Projects</a>
+                <a href="index.html#experience">Experience</a>
+                <a href="index.html#github">GitHub</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="/Imran%20Ahmed%20-%20Resume.pdf" download class="cv-btn">CV ↓</a>
+                <button class="theme-btn" id="theme-toggle" aria-label="Toggle theme">
+                    <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" style="display:none">
+                        <circle cx="12" cy="12" r="4" />
+                        <path
+                            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                    </svg>
+                    <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- CASE STUDY -->
+        <main id="case-study">
+            <section class="case-hero">
+                <div class="hero-tag reveal" style="--delay: 40ms;">
+                    <span class="pulse-dot"></span>
+                    <span>Case Study · Server-Side Tracking</span>
+                </div>
+                <h1 class="case-title reveal" style="--delay: 110ms;">Server-side tracking without the <span
+                        class="accent">monthly platform fee.</span></h1>
+                <p class="case-lede reveal" style="--delay: 180ms;">A WooCommerce store running Meta ads on cash on
+                    delivery, with Purchase events getting lost and duplicated at the same time. I built the tracking
+                    system that fixed it, self-hosted, and verified it in Meta Test Events before real ad money
+                    moved.</p>
+                <div class="proof-strip reveal" style="--delay: 240ms;">
+                    <div class="proof-item"><span class="proof-num">99.2%</span><span class="proof-label">Catalog
+                            match, 28 days</span></div>
+                    <div class="proof-item"><span class="proof-num">DEDUPED</span><span class="proof-label">Browser +
+                            server Purchase</span></div>
+                    <div class="proof-item"><span class="proof-num">COD HYBRID</span><span class="proof-label">Placement
+                            + delivered events</span></div>
+                </div>
+            </section>
+
+            <section class="section case-section">
+                <div class="section-header reveal">
+                    <h2 class="section-title">The problem.</h2>
+                    <span class="section-tag">01 · Problem</span>
+                </div>
+                <div class="case-prose reveal">
+                    <p>A WooCommerce store in Bangladesh running Meta ads on cash on delivery. Browser pixel events
+                        were getting lost and duplicated at the same time: ad blockers and browser restrictions
+                        dropped events, while thank-you page reloads risked firing Purchase more than once.</p>
+                    <p>Paid server-side tracking platforms solve this, but the monthly fee is hard to justify for a
+                        small store, and the data flows through someone else's server.</p>
+                </div>
+            </section>
+
+            <section class="section case-section">
+                <div class="section-header reveal">
+                    <h2 class="section-title">What I built.</h2>
+                    <span class="section-tag">02 · Build</span>
+                </div>
+                <div class="case-prose reveal">
+                    <p>pytracking, a self-hosted server-side tracking system for WooCommerce:</p>
+                    <ul class="case-list">
+                        <li>Browser and server events share one event ID per order, so Meta deduplicates instead of
+                            double counting.</li>
+                        <li>A server-side once-only guard stops duplicate Purchase events even when the order-received
+                            page is reloaded.</li>
+                        <li>Hybrid COD timing: Purchase fires at order placement for ad optimization volume, and a
+                            separate delivered_purchase fires once when the order is completed and cash is collected.
+                        </li>
+                        <li>First-party identity that persists across visits, with hashed customer data for match
+                            quality when the customer is known.</li>
+                        <li>fbclid pass-through so ad clicks still attribute when the browser cookie is missing.</li>
+                        <li>Catalog alignment: event content IDs match the Meta product catalog exactly.</li>
+                        <li>Generic deploy: no store hardcoded, each site gets its own tenant, keys, and
+                            destinations.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section case-section">
+                <div class="section-header reveal">
+                    <h2 class="section-title">Proof, not promises.</h2>
+                    <span class="section-tag">03 · Proof</span>
+                </div>
+                <div class="case-prose reveal">
+                    <p>Verified in Meta Test Events on the live store:</p>
+                    <ul class="case-list">
+                        <li>Browser Purchase processed, server Purchase deduplicated under the same event ID.</li>
+                        <li>Two order-received reloads produced no duplicate Purchase.</li>
+                        <li>Catalog match rate 99.2% over 28 days.</li>
+                        <li>Domain verified in Meta Business, diagnostics clean.</li>
+                        <li>Test orders placed, verified, and cancelled. Nothing shipped, no customer data touched.
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section case-section">
+                <div class="section-header reveal">
+                    <h2 class="section-title">The result.</h2>
+                    <span class="section-tag">04 · Result</span>
+                </div>
+                <div class="case-prose reveal">
+                    <p>The store is ready to run real ads with tracking it owns. No per-event platform fee, no
+                        third-party server holding customer data, and every event can be audited in the system's own
+                        admin.</p>
+                </div>
+            </section>
+
+            <section class="section case-section">
+                <div class="section-header reveal">
+                    <h2 class="section-title">What this means for your store.</h2>
+                    <span class="section-tag">05 · Your store</span>
+                </div>
+                <div class="case-prose reveal">
+                    <p>If you run Meta ads to a WooCommerce store and your Purchase numbers do not match your orders,
+                        this is the fix: server-side events, deduplication, COD-aware timing, and catalog matching,
+                        set up and verified with test orders before your ad budget spends a taka.</p>
+                </div>
+
+                <div class="scope-card case-cta reveal" style="--delay: 120ms;">
+                    <div>
+                        <div class="scope-kicker">Start on WhatsApp</div>
+                        <h3 class="scope-title">Tracking numbers not matching orders?</h3>
+                        <p class="scope-desc">Tell me what your Meta numbers say versus your actual orders. I will
+                            reply with what I would check first.</p>
+                    </div>
+                    <div class="scope-btns case-cta-btns">
+                        <a class="btn btn-accent" target="_blank" rel="noopener"
+                            href="https://wa.me/8801840538790?text=Hi%20Imran%2C%20my%20ad%20tracking%20looks%20wrong%20and%20I%20need%20it%20checked.">Open
+                            WhatsApp ↗</a>
+                        <a class="btn btn-outline" href="index.html#contact">All contact options</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer reveal">
+            <span class="footer-text">© <span id="yr">2026</span> Imran Ahmed · Dhaka, Bangladesh</span>
+            <div class="footer-domains">
+                <a href="https://imrandev.nav.bd" target="_blank" rel="noopener">imrandev.nav.bd</a>
+                <a href="https://imranah.pro.bd" target="_blank" rel="noopener">imranah.pro.bd</a>
+                <a href="https://thisimran.asf.run" target="_blank" rel="noopener">thisimran.asf.run</a>
+                <a href="https://xn--b5b0eraib6f0c.xn--45bl4db.xn--54b7fta0cc" target="_blank"
+                    rel="noopener">ইমরানের.পাতা.বাংলা</a>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="script.js?v=20261228-2" defer></script>
+</body>
+
+</html>
