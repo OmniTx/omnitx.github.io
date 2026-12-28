@@ -868,69 +868,6 @@ nav a:hover {
     letter-spacing: 0.1em;
 }
 
-.footer-domains {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-}
-
-.footer-domains a {
-    font-family: var(--mono);
-    font-size: 0.9rem;
-    color: var(--ink-dim);
-    text-decoration: none;
-    transition: color 0.2s;
-}
-
-.footer-domains a:hover {
-    color: var(--accent);
-}
-
-/* ===== CURSOR (Only Active on Ultra-Wide > 1600px) ===== */
-.cursor-dot {
-    position: fixed;
-    width: 6px;
-    height: 6px;
-    background: var(--accent);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-    opacity: 0;
-    transition: opacity 0.2s;
-    display: none;
-}
-
-.cursor-ring {
-    position: fixed;
-    width: 28px;
-    height: 28px;
-    border: 1px solid var(--accent);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9998;
-    transform: translate(-50%, -50%);
-    opacity: 0;
-    transition: opacity 0.2s, width 0.25s, height 0.25s, transform 0.15s ease-out;
-    display: none;
-}
-
-@media (min-width: 1600px) {
-    .cursor-dot, .cursor-ring {
-        display: block;
-    }
-    .cursor-dot.active, .cursor-ring.active {
-        opacity: 1;
-    }
-    .cursor-ring.hovering {
-        width: 44px;
-        height: 44px;
-        background: var(--accent-dim);
-    }
-    body.custom-cursor * {
-        cursor: none !important;
-    }
-}
 
 /* ===== SEGMENTED FLUID SCROLL REVEAL ===== */
 .reveal {
@@ -1372,9 +1309,6 @@ a.contact-value:hover {
         flex: 1 1 44%;
     }
 
-    .footer-domains {
-        gap: 10px 14px;
-    }
 }
 
 /* ===== PHONE NAV + EYEBROW FIXES ===== */

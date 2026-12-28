@@ -9,7 +9,9 @@
     const sun = document.getElementById('icon-sun');
     const moon = document.getElementById('icon-moon');
 
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
     function applyIcons(dark) {
+        if (themeMeta) themeMeta.setAttribute('content', dark ? '#0a0a0a' : '#ffffff');
         if (sun) sun.style.display = dark ? 'none' : 'block';
         if (moon) moon.style.display = dark ? 'block' : 'none';
     }
@@ -191,6 +193,12 @@ function showCopied() {
     update();
 })();
 
+// Command badge: Ctrl on Windows/Linux, Command key on Mac
+(function () {
+    const badge = document.querySelector('#open-cmd span:last-child');
+    if (badge && !/Mac|iPhone|iPad/.test(navigator.platform || '')) badge.textContent = 'Ctrl K';
+})();
+
 // Command Palette (Cmd+K / Ctrl+K)
 const cmdOverlay = document.getElementById('cmd-overlay');
 const cmdSearch = document.getElementById('cmd-search');
@@ -269,53 +277,6 @@ document.addEventListener('keydown', e => {
     }
 });
 
-// Custom Cursor (Only Active on Ultra-Wide Screens > 1600px)
-(function () {
-    const hasMouse = window.matchMedia('(pointer: fine)').matches;
-    const isUltraWide = window.matchMedia('(min-width: 1600px)').matches;
-    if (!hasMouse || !isUltraWide) return;
-
-    document.body.classList.add('custom-cursor');
-    const dot = document.getElementById('cursorDot');
-    const ring = document.getElementById('cursorRing');
-    if (!dot || !ring) return;
-
-    let mx = -100, my = -100, rx = -100, ry = -100;
-    document.addEventListener('mousemove', e => {
-        mx = e.clientX;
-        my = e.clientY;
-        dot.style.left = mx + 'px';
-        dot.style.top = my + 'px';
-        dot.classList.add('active');
-        ring.classList.add('active');
-    });
-
-    document.addEventListener('mouseleave', () => {
-        dot.classList.remove('active');
-        ring.classList.remove('active');
-    });
-
-    function animate() {
-        rx += (mx - rx) * 0.15;
-        ry += (my - ry) * 0.15;
-        ring.style.left = rx + 'px';
-        ring.style.top = ry + 'px';
-        requestAnimationFrame(animate);
-    }
-    animate();
-
-    document.addEventListener('mouseover', e => {
-        if (e.target.closest('a, button, .project-card, .skill-card, .contact-card, .gh-stat')) {
-            ring.classList.add('hovering');
-        }
-    });
-
-    document.addEventListener('mouseout', e => {
-        if (e.target.closest('a, button, .project-card, .skill-card, .contact-card, .gh-stat')) {
-            ring.classList.remove('hovering');
-        }
-    });
-})();
 
 // Segmented Fluid Scroll Reveal (Observes individual elements on scroll)
 (function () {
