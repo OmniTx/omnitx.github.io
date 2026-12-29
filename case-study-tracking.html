@@ -127,6 +127,10 @@
                         <li>Catalog alignment: event content IDs match the Meta product catalog exactly.</li>
                         <li>Generic deploy: no store hardcoded, each site gets its own tenant, keys, and
                             destinations.</li>
+                        <li>Multi-tenant admin with tenant provisioning, tenant-scoped users, and read-only viewer
+                            access, in a monochrome lime interface with light and dark themes.</li>
+                        <li>Operations built in: a forwarder cron for retries, daily retention purge, and log
+                            rotation so cron logs stay bounded.</li>
                     </ul>
                 </div>
             </section>
@@ -145,6 +149,11 @@
                         <li>Domain verified in Meta Business, diagnostics clean.</li>
                         <li>Test orders placed, verified, and cancelled. Nothing shipped, no customer data touched.
                         </li>
+                        <li>Live admin on 29 December 2026: 3,376 events stored, 100% delivery, 0 pending, and
+                            0 misses.</li>
+                        <li>Cron verified by timestamps, not assumed: forwarder log advancing every minute, purge
+                            moved to a daily run, and oversized logs cleaned with rotation in place.</li>
+                        <li>385 automated tests passing after the tenant, interface, and log-rotation updates.</li>
                     </ul>
                 </div>
             </section>
@@ -157,7 +166,8 @@
                 <div class="case-prose reveal">
                     <p>The store is ready to run real ads with tracking it owns. No per-event platform fee, no
                         third-party server holding customer data, and every event can be audited in the system's own
-                        admin.</p>
+                        admin. The same system now has tenant provisioning and read-only viewer access, so another
+                        store can be added without sharing keys or settings.</p>
                 </div>
             </section>
 
