@@ -462,7 +462,7 @@ nav a:hover {
 }
 
 .skill-card:hover .tag {
-    border-color: rgba(205, 255, 50, 0.25);
+    border-color: var(--border-hover);
 }
 
 /* ===== PROJECTS GRID ===== */
@@ -1780,4 +1780,178 @@ a.contact-value:hover {
         border-color: var(--accent);
         background: var(--accent-dim);
     }
+}
+
+/* ===== CALMER TYPE SCALE (NimbusOS reference, 2026-12-29) =====
+   Restraint over poster volume: regular-ish weights, ~3-4:1 headline
+   to body ratio, generous line-height, lime as small accent only.
+   Identity kept: black, lime, sharp 2px, Manrope + DM Mono + Bebas. */
+body { font-size: 16px; line-height: 1.6; }
+
+.hero-title {
+    font-size: clamp(2.5rem, 5.2vw, 4.5rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+}
+.hero-desc { font-size: 1.0625rem; line-height: 1.65; }
+.hero-tag, .section-tag, .edu-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+}
+nav a { font-size: 0.78rem; letter-spacing: 0.1em; }
+
+.section-title {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+.case-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+}
+.case-lede { font-size: 1.0625rem; line-height: 1.65; }
+.case-prose p { font-size: 1rem; line-height: 1.7; }
+
+.skill-name, .project-name {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+}
+.skill-desc, .project-desc {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+}
+.exp-org { font-size: 1.125rem; font-weight: 600; line-height: 1.3; }
+.exp-desc { font-size: 1rem; line-height: 1.7; }
+.scope-title { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+
+.skill-icon, .project-num, .exp-date, .project-type, .exp-role, .edu-date {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+}
+.tag { font-size: 0.78rem; letter-spacing: 0.04em; }
+.marquee-track span { font-size: 0.75rem; letter-spacing: 0.12em; }
+.footer-text { font-size: 0.8rem; letter-spacing: 0.06em; }
+
+.proof-num { font-size: 1.4rem; }
+.gh-num { font-size: 2.25rem; }
+
+/* Lime calmed: softer fill, no glow, case links no longer solid blocks */
+.btn { font-size: 0.82rem; letter-spacing: 0.08em; }
+.btn-accent {
+    background: color-mix(in srgb, var(--accent) 82%, var(--bg));
+    box-shadow: none;
+}
+.btn-accent:hover { box-shadow: none; opacity: 0.94; }
+.card-link {
+    color: var(--ink-dim);
+    border-color: var(--border);
+    background: transparent;
+    letter-spacing: 0.06em;
+}
+.card-link:hover {
+    border-color: var(--border-hover);
+    background: var(--accent-dim);
+    color: var(--ink);
+}
+
+/* Large screens: growth capped, calm holds at 1440 / 2160 / beyond */
+@media (min-width: 1440px) {
+    .hero-title { font-size: clamp(4.5rem, 5.2vw, 5rem); }
+}
+@media (min-width: 1800px) {
+    .hero-title { font-size: 5.25rem; }
+    .section-title { font-size: 2.5rem; }
+    .hero-desc { font-size: 1.125rem; }
+}
+@media (min-width: 2400px) {
+    .hero-title { font-size: 88px; }
+    .section-title { font-size: 44px; }
+}
+@media (min-width: 3200px) {
+    .hero-title { font-size: 96px; }
+    .section-title { font-size: 48px; }
+}
+
+/* Tablet + phone keep the same hierarchy, one step down */
+@media (max-width: 1024px) and (min-width: 641px) {
+    .hero-title { font-size: clamp(2.4rem, 5.6vw, 3.75rem); }
+}
+@media (max-width: 640px) {
+    .hero-title {
+        font-size: clamp(1.9rem, 8vw, 2.5rem);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+    }
+    .section-title { font-size: 1.5rem; }
+    .case-title { font-size: clamp(1.75rem, 8vw, 2.25rem); line-height: 1.15; }
+    .card-link {
+        border-color: var(--border);
+        background: transparent;
+    }
+}
+
+/* ===== ACCENT THEMES: MANUAL PICKER ONLY (2026-12-29) =====
+   Default Signature Lime. Visitor picks, choice persists.
+   No rotation on visit. Accent only, base identity unchanged. */
+html[data-accent="lime"]   { --accent:#cdff32; }
+html[data-accent="blue"]   { --accent:#6b8cff; }
+html[data-accent="violet"] { --accent:#a78bfa; }
+html[data-accent="cyan"]   { --accent:#22d3ee; }
+html[data-accent="mint"]   { --accent:#34d399; }
+html[data-accent="rose"]   { --accent:#fb7185; }
+html[data-theme="light"][data-accent="lime"]   { --accent:#2a7a00; }
+html[data-theme="light"][data-accent="blue"]   { --accent:#2451d3; }
+html[data-theme="light"][data-accent="violet"] { --accent:#6d28d9; }
+html[data-theme="light"][data-accent="cyan"]   { --accent:#0e7490; }
+html[data-theme="light"][data-accent="mint"]   { --accent:#047857; }
+html[data-theme="light"][data-accent="rose"]   { --accent:#be123c; }
+html[data-accent] {
+    --accent-bright: var(--accent);
+    --accent-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+    --accent-glow: color-mix(in srgb, var(--accent) 20%, transparent);
+    --border-hover: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.accent-wrap { position: relative; display: inline-flex; }
+.accent-btn {
+    background: transparent; border: 1px solid var(--border);
+    width: 30px; height: 30px; border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: border-color 0.2s;
+}
+.accent-btn:hover { border-color: var(--accent); }
+.accent-dot { width: 12px; height: 12px; border-radius: 2px; background: var(--accent); }
+.accent-menu {
+    /* fixed, not absolute: header clip-path would clip an absolute menu */
+    position: fixed; top: 76px; right: 32px; z-index: 300;
+    min-width: 190px; padding: 6px;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 2px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+    display: none; flex-direction: column; gap: 2px;
+}
+.accent-menu.open { display: flex; }
+.accent-menu-label {
+    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--ink-muted); padding: 6px 8px 4px;
+}
+.accent-option {
+    display: flex; align-items: center; gap: 10px; width: 100%;
+    background: transparent; border: 0; border-radius: 2px; cursor: pointer;
+    padding: 8px; font-family: var(--sans); font-size: 0.875rem; color: var(--ink-dim);
+    text-align: left; transition: background 0.15s, color 0.15s;
+}
+.accent-option:hover { background: var(--card-hover); color: var(--ink); }
+.accent-option .sw { width: 14px; height: 14px; border-radius: 2px; flex-shrink: 0; }
+.accent-option .check { margin-left: auto; color: var(--accent); opacity: 0; font-size: 0.8rem; }
+.accent-option[aria-checked="true"] { color: var(--ink); }
+.accent-option[aria-checked="true"] .check { opacity: 1; }
+@media (max-width: 640px) {
+    .accent-btn { width: 40px; height: 40px; }
+    .accent-menu { min-width: 200px; }
+    .accent-option { min-height: 44px; }
 }

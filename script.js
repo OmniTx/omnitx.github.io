@@ -32,6 +32,62 @@
     };
 })();
 
+
+// Accent themes: manual picker only, choice persists, no rotation
+(function () {
+    var ACCENTS = ['lime', 'blue', 'violet', 'cyan', 'mint', 'rose'];
+    var btn = document.getElementById('accent-toggle');
+    var menu = document.getElementById('accent-menu');
+    function current() {
+        var a = document.documentElement.getAttribute('data-accent');
+        return ACCENTS.indexOf(a) > -1 ? a : 'lime';
+    }
+    function mark() {
+        var cur = current();
+        document.querySelectorAll('[data-accent-choice]').forEach(function (el) {
+            el.setAttribute('aria-checked', el.getAttribute('data-accent-choice') === cur ? 'true' : 'false');
+        });
+    }
+    window.setAccentTheme = function (name) {
+        if (ACCENTS.indexOf(name) === -1) return;
+        document.documentElement.setAttribute('data-accent', name);
+        try { localStorage.setItem('portfolio-accent', name); } catch (e) {}
+        mark();
+    };
+    function close() {
+        if (menu) menu.classList.remove('open');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+    if (btn && menu) {
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = menu.classList.toggle('open');
+            if (open) {
+                var r = btn.getBoundingClientRect();
+                menu.style.top = (r.bottom + 8) + 'px';
+                menu.style.right = Math.max(12, window.innerWidth - r.right) + 'px';
+            }
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        menu.addEventListener('click', function (e) {
+            var opt = e.target.closest('[data-accent-choice]');
+            if (!opt) return;
+            window.setAccentTheme(opt.getAttribute('data-accent-choice'));
+            close();
+            btn.focus();
+        });
+        document.addEventListener('click', function (e) {
+            if (!menu.contains(e.target) && e.target !== btn) close();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') close();
+        });
+        window.addEventListener('resize', close);
+        window.addEventListener('scroll', close, { passive: true });
+    }
+    mark();
+})();
+
 // Dynamic Experience Calculation (from Nov 2019)
 (function () {
     const now = new Date();
@@ -212,6 +268,12 @@ const commands = [
     { label: 'Jump to Contact', hint: '#contact', action: () => { location.hash = '#contact'; } },
     { label: 'Download Resume (PDF)', hint: 'CV', action: () => { const a = document.createElement('a'); a.href = '/Imran%20Ahmed%20-%20Resume.pdf'; a.download = ''; a.click(); } },
     { label: 'Toggle Light / Dark Theme', hint: 'Theme', action: () => { const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; setGlobalTheme(next); } },
+    { label: 'Accent: Signature Lime', hint: 'Color', action: () => setAccentTheme('lime') },
+    { label: 'Accent: Nimbus Blue', hint: 'Color', action: () => setAccentTheme('blue') },
+    { label: 'Accent: Violet', hint: 'Color', action: () => setAccentTheme('violet') },
+    { label: 'Accent: Cyan', hint: 'Color', action: () => setAccentTheme('cyan') },
+    { label: 'Accent: Mint', hint: 'Color', action: () => setAccentTheme('mint') },
+    { label: 'Accent: Rose', hint: 'Color', action: () => setAccentTheme('rose') },
     { label: 'Copy Email Address', hint: 'Copy', action: () => { if (copyBtn) copyBtn.click(); } },
     { label: 'Open GitHub (@omnitx)', hint: 'External', action: () => window.open('https://github.com/omnitx', '_blank', 'noopener') },
     { label: 'Chat on WhatsApp', hint: 'External', action: () => window.open('https://wa.me/8801840538790', '_blank', 'noopener') }
