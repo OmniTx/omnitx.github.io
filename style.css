@@ -1757,3 +1757,27 @@ a.contact-value:hover {
         margin-bottom: 28px;
     }
 }
+
+/* ===== PHONE: CASE STUDY BUTTONS ALWAYS VISIBLE ===== */
+@media (max-width: 768px) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+
+    .skill-card, .project-card {
+        overflow: visible;
+    }
+
+    .card-link {
+        display: flex;
+        width: 100%;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        border-color: var(--accent);
+        background: var(--accent-dim);
+    }
+}
